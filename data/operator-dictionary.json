@@ -1,0 +1,5597 @@
+{
+  "dictionary": {
+    "! postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "! prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "!! postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "!= infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "\" postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "% infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "% postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "& postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "&& infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "' postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "( prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    ") postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "* infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "** infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "*= infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "+ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "+ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "++ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "+= infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    ", infix": {
+      "lspace": 0,
+      "rspace": 3,
+      "separator": true
+    },
+    "- infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "- prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "-- postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "-= infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "-> infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    ". infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "/ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "// infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "/= infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    ": infix": {
+      "lspace": 0,
+      "rspace": 3
+    },
+    ":= infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "; infix": {
+      "lspace": 0,
+      "rspace": 3,
+      "separator": true
+    },
+    "< infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "<= infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "<> infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "= infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5
+    },
+    "== infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "> infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    ">= infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "? infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "@ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "[ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "\\ infix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "] postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "^ infix": {
+      "horizontal": true,
+      "lspace": 3,
+      "rspace": 3
+    },
+    "^ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "_ infix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0
+    },
+    "_ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "` postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "{ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "| infix": {
+      "fence": true,
+      "lspace": 5,
+      "rspace": 5
+    },
+    "| postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "| prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "|| infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "|| postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "|| prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "} postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "~ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "  infix": {},
+    "  prefix": {},
+    "  suffix": {},
+    "¨ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "¬ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "¯ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "° postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "± infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "± prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "² postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "³ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "´ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "· infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "¸ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "¹ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "× infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "÷ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "ˆ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "ˇ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "ˉ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "ˊ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "ˋ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "ˍ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "˘ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "˙ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "˚ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "˜ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "˝ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "˷ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "̂ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "̑ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "‖ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "‖ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "‘ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0
+    },
+    "’ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0
+    },
+    "‚ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "‛ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "“ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0
+    },
+    "” postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0
+    },
+    "„ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "‟ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "• infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "′ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "″ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "‴ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "‵ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "‶ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "‷ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "‾ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "⁃ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⁄ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⁗ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⁡ infix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⁢ infix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⁣ infix": {
+      "lspace": 0,
+      "rspace": 0,
+      "separator": true
+    },
+    "⁤ infix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⃛ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⃜ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "ⅅ prefix": {
+      "lspace": 3,
+      "rspace": 0
+    },
+    "ⅆ prefix": {
+      "lspace": 3,
+      "rspace": 0
+    },
+    "← infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↑ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "→ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↓ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↔ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↕ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↖ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "↗ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "↘ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5
+    },
+    "↙ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5
+    },
+    "↚ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↛ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↜ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↝ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↞ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↟ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↠ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↡ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↢ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↣ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↤ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↥ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↦ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↧ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↨ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↩ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↪ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↫ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↬ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↭ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↮ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↯ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "↰ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↱ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↲ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↳ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↴ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↵ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↶ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "↷ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "↸ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "↹ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↺ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "↻ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "↼ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↽ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↾ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "↿ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇀ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇁ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇂ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇃ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇄ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇅ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇆ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇇ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇈ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇉ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇊ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇋ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇌ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇍ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇎ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇏ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇐ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇑ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇒ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇓ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇔ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇕ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇖ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⇗ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⇘ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⇙ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⇚ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇛ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇜ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇝ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇞ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇟ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇠ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇡ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇢ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇣ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇤ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇥ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇦ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇧ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇨ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇩ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇪ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇫ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇬ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇭ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇮ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇯ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇰ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇱ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⇲ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⇳ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇴ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇵ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇶ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇷ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇸ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇹ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇺ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇻ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇼ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇽ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇾ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⇿ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "∀ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∁ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∂ prefix": {
+      "lspace": 3,
+      "rspace": 0
+    },
+    "∃ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∄ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∆ infix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∇ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∈ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∉ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∊ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∋ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∌ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∍ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∏ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "∐ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "∑ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "− infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "− prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∓ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "∓ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∔ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "∕ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "∖ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "∗ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "∘ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "∙ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "√ prefix": {
+      "lspace": 3,
+      "rspace": 0
+    },
+    "∛ prefix": {
+      "lspace": 3,
+      "rspace": 0
+    },
+    "∜ prefix": {
+      "lspace": 3,
+      "rspace": 0
+    },
+    "∝ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∟ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∠ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∡ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∢ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∣ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∤ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∥ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∦ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∧ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "∨ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "∩ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "∪ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "∫ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "∬ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "∭ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "∮ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "∯ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "∰ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "∱ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "∲ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "∳ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "∴ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∵ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∶ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "∷ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∸ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "∹ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∺ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∻ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∼ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∼ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "∽ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "∾ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≀ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "≁ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≂ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≃ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≄ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≅ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≆ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≇ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≈ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≉ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≊ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≋ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≌ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≍ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≎ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≏ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≐ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≑ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≒ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≓ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≔ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≕ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≖ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≗ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≘ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≙ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≚ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≛ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≜ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≝ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≞ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≟ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≠ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≡ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≢ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≣ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≤ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≥ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≦ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≧ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≨ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≩ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≪ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≫ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≬ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≭ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≮ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≯ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≰ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≱ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≲ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≳ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≴ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≵ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≶ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≷ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≸ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≹ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≺ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≻ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≼ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≽ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≾ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "≿ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊀ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊁ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊂ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊃ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊄ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊅ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊆ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊇ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊈ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊉ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊊ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊋ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊌ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊍ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊎ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊏ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊐ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊑ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊒ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊓ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊔ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊕ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊖ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊗ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⊘ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊙ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⊚ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⊛ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⊜ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊝ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊞ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊟ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊠ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⊡ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⊢ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊣ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊦ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊧ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊨ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊩ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊪ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊫ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊬ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊭ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊮ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊯ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊰ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊱ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊲ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊳ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊴ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊵ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊶ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊷ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊸ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⊺ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⊻ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊼ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊽ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⊾ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⊿ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⋀ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⋁ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⋂ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⋃ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⋄ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⋅ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⋆ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⋇ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⋈ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋉ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⋊ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⋋ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⋌ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⋍ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋎ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⋏ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⋐ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋑ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋒ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⋓ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⋔ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋕ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋖ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋗ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋘ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋙ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋚ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋛ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋜ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋝ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋞ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋟ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋠ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋡ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋢ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋣ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋤ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋥ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋦ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋧ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋨ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋩ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋪ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋫ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋬ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋭ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋲ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋳ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋴ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋵ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋶ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋷ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋸ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋹ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋺ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋻ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋼ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋽ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋾ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⋿ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⌁ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⌅ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⌆ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⌈ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⌉ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⌊ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⌋ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⌐ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⌙ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⌢ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "⌣ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "〈 prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "〉 postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⍼ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⎋ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⎴ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "⎵ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "⏍ postfix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⏜ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "⏝ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "⏞ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "⏟ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "⏠ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "⏡ postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "❲ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "❳ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "➔ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➕ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "➕ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "➖ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "➖ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "➗ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "➘ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "➙ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➚ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "➛ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➜ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➝ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➞ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➟ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➠ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➡ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➥ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➦ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➧ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "➨ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➩ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➪ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➫ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➬ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➭ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➮ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➯ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➱ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➲ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "➳ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➴ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "➵ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➶ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "➷ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "➸ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➹ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "➺ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➻ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➼ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➽ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "➾ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟀ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⟂ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⟋ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⟍ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⟦ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⟧ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⟨ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⟩ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⟪ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⟫ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⟬ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⟭ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⟮ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⟯ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⟰ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟱ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟲ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⟳ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⟴ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟵ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟶ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟷ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟸ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟹ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟺ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟻ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟼ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟽ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟾ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⟿ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤀ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤁ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤂ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤃ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤄ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤅ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤆ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤇ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤈ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤉ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤊ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤋ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤌ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤍ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤎ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤏ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤐ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤑ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤒ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤓ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤔ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤕ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤖ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤗ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤘ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤙ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤚ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤛ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤜ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤝ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤞ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤟ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤠ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤡ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤢ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤣ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤤ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤥ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤦ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤧ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤨ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤩ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤪ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤫ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤬ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤭ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤮ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤯ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤰ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤱ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤲ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤳ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤴ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤵ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤶ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤷ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⤸ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤹ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤺ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤻ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤼ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤽ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤾ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⤿ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⥀ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⥁ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⥂ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥃ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥄ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥅ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥆ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥇ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥈ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥉ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥊ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥋ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥌ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥍ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥎ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥏ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥐ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥑ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥒ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥓ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥔ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥕ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥖ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥗ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥘ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥙ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥚ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥛ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥜ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥝ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥞ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥟ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥠ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥡ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥢ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥣ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥤ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥥ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥦ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥧ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥨ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥩ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥪ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥫ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥬ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥭ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥮ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥯ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥰ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥱ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥲ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥳ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥴ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥵ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥶ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⥷ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⥸ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⥹ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⥺ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⥻ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⥼ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥽ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥾ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⥿ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⦀ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦀ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦁ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⦂ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⦃ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦄ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦅ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦆ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦇ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦈ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦉ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦊ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦋ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦌ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦍ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦎ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦏ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦐ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦑ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦒ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦓ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦔ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦕ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦖ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦗ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦘ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦙ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦙ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⦛ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦜ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦝ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦞ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦟ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦠ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦡ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦢ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦣ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦤ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦥ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦦ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦧ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦨ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦩ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦪ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦫ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦬ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦭ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦮ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦯ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⦶ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⦷ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⦸ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⦹ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⦼ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⧀ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧁ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧄ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⧅ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⧆ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⧇ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⧈ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⧎ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧏ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧐ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧑ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧒ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧓ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧔ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⧕ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⧖ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⧗ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⧘ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⧙ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⧚ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⧛ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⧟ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧡ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧢ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⧣ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧤ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧥ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧦ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧴ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⧵ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⧶ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⧷ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⧸ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⧹ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⧺ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⧻ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⧼ prefix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⧽ postfix": {
+      "fence": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true,
+      "symmetric": true
+    },
+    "⨀ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨁ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨂ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨃ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨄ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨅ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨆ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨇ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨈ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨉ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨊ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨋ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨌ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨍ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨎ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨏ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨐ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨑ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨒ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨓ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨔ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨕ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨖ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨗ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨘ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨙ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨚ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨛ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨜ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨝ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨝ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨞ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨞ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⨟ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨠ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨡ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨢ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨣ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨤ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨥ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨦ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨧ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨨ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨩ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨪ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨫ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨬ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨭ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨮ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨯ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨰ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨱ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨲ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨳ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨴ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨵ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨶ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨷ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨸ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨹ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨺ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨻ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨼ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨽ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⨾ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⨿ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⩀ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩁ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩂ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩃ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩄ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩅ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩆ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩇ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩈ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩉ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩊ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩋ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩌ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩍ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩎ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩏ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩐ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⩑ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩒ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩓ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩔ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩕ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩖ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩗ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩘ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩙ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩚ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩛ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩜ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩝ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩞ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩟ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩠ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩡ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩢ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩣ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⩤ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⩥ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⩦ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩧ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩨ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩩ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩪ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩫ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩬ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩭ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩮ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩯ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩰ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩱ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩲ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩳ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩴ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩵ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩶ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩷ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩸ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩹ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩺ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩻ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩼ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩽ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩾ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⩿ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪀ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪁ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪂ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪃ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪄ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪅ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪆ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪇ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪈ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪉ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪊ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪋ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪌ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪍ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪎ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪏ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪐ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪑ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪒ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪓ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪔ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪕ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪖ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪗ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪘ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪙ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪚ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪛ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪜ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪝ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪞ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪟ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪠ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪡ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪢ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪣ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪤ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪥ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪦ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪧ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪨ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪩ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪪ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪫ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪬ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪭ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪮ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪯ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪰ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪱ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪲ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪳ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪴ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪵ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪶ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪷ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪸ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪹ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪺ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪻ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪼ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪽ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪾ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⪿ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫀ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫁ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫂ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫃ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫄ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫅ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫆ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫇ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫈ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫉ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫊ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫋ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫌ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫍ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫎ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫏ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫐ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫑ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫒ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫓ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫔ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫕ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫖ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫗ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫘ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫙ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫚ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫛ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⫝̸ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⫝ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⫞ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫟ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫠ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫡ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫢ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫣ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫤ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫥ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫦ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫧ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫨ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫩ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫪ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫫ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫬ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⫭ prefix": {
+      "lspace": 0,
+      "rspace": 0
+    },
+    "⫮ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫲ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫳ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫴ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫵ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫶ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⫷ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫸ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫹ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫺ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⫻ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⫼ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⫽ infix": {
+      "lspace": 4,
+      "rspace": 4
+    },
+    "⫾ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
+    "⫿ prefix": {
+      "largeop": true,
+      "lspace": 3,
+      "movablelimits": true,
+      "rspace": 3,
+      "symmetric": true
+    },
+    "⬀ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⬁ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⬂ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⬃ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⬄ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬅ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬆ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬇ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬈ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⬉ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⬊ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⬋ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⬌ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬍ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬎ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬏ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬐ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬑ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬰ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬱ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬲ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬳ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬴ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬵ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬶ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬷ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬸ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬹ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬺ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬻ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬼ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬽ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬾ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⬿ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭀ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭁ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭂ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭃ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭄ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭅ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭆ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭇ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭈ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭉ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭊ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭋ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭌ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭍ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭎ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭏ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭚ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭛ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭜ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭝ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭞ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭟ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭠ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭡ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭢ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭣ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭤ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭥ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭦ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭧ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭨ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭩ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭪ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭫ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭬ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭭ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭮ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭯ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭰ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭱ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭲ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭳ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭶ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭷ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭸ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭹ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⭺ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭻ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭼ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⭽ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮀ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮁ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮂ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮃ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮄ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮅ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮆ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮇ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮈ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮉ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮊ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮋ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮌ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮍ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮎ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮏ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮔ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮕ infix": {
+      "horizontal": true,
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮠ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮡ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮢ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮣ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮤ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮥ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮦ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮧ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮨ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮩ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮪ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮫ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮬ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮭ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮮ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮯ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⮰ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮱ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮲ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮳ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮴ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮵ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮶ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮷ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "⮸ infix": {
+      "lspace": 5,
+      "rspace": 5,
+      "stretchy": true
+    },
+    "⯑ infix": {
+      "lspace": 5,
+      "rspace": 5
+    },
+    "𞻰 postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    },
+    "𞻱 postfix": {
+      "horizontal": true,
+      "lspace": 0,
+      "rspace": 0,
+      "stretchy": true
+    }
+  }
+}
