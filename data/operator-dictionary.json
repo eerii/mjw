@@ -1,5 +1,9 @@
 {
   "dictionary": {
+    "∿ infix": {
+      "lspace": 3,
+      "rspace": 3
+    },
     "! postfix": {
       "lspace": 0,
       "rspace": 0
