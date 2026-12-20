@@ -3,6 +3,12 @@ name = "mjw"
 version = "0.1.0"
 edition = "2024"
 license = "MIT OR MPL-2.0"
+description = "MathML Core layout algorithms"
+repository = "https://github.com/eerii/mjw"
+readme = "README.md"
+keywords = ["mathml", "layout", "font"]
+categories = ["graphics", "text-processing"]
+rust-version = "1.88"
 
 [build-dependencies]
 phf_codegen = "0.14"
