@@ -14,13 +14,22 @@ pub enum UnderOverKind {
     UnderOver,
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, Default)]
 pub struct UnderOverFlags {
     pub accent: bool,
     pub accent_under: bool,
 }
 
 impl UnderOverKind {
+    /// The in-flow positions of the underscript and overscript children.
+    pub fn script_positions(self) -> (Option<usize>, Option<usize>) {
+        match self {
+            UnderOverKind::Under => (Some(1), None),
+            UnderOverKind::Over => (None, Some(1)),
+            UnderOverKind::UnderOver => (Some(1), Some(2)),
+        }
+    }
+
     /// The children an under/over construct with these scripts has, the base included.
     pub fn children(self) -> usize {
         match self {
@@ -277,7 +286,7 @@ fn under_shift(
         // term below is what the reftests and both engines expect, so the spec text needs fixing.
         // <https://w3c.github.io/mathml-core/#figure-box-munder>
         let shift = if accent {
-            Au(0)
+            under.ascent
         } else {
             constant_length(font, MathConstant::UnderbarVerticalGap) + under.ascent
         };
@@ -316,10 +325,11 @@ fn over_shift(
         (shift, Au(0))
     } else if accent {
         // The baseline stays `AccentBaseHeight` above the baseline, or clear of a taller base,
-        // which keeps the ink of a designed accent on the base.
+        // which keeps the ink of a designed accent on the base. The accent's signed ink descent
+        // puts its painted bottom on the base ink top rather than its baseline.
         let height = constant_length(font, MathConstant::AccentBaseHeight);
         (
-            (height - base.ascent).max(Au(0)),
+            (height - base.ascent).max(Au(0)) + over.ink_descent,
             constant_length(font, MathConstant::OverbarExtraAscender),
         )
     } else {

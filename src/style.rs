@@ -11,6 +11,19 @@ use crate::dictionary::{OperatorAttributes, OperatorForm};
 use crate::font::{MathConstant, MathFont, constant_length};
 use crate::layout::padded::{PaddedLength, PaddedParameters};
 use crate::layout::row::{RowChild, RowParent, operator_properties};
+use crate::layout::under_over::UnderOverFlags;
+
+/// Accent operators in the MathML3 operator dictionary, which `<mo accent>` defaults to.
+const ACCENT_OPERATORS: &str = concat!(
+    "\u{2B}\u{2D}\u{2E}\u{5E}\u{5F}\u{60}\u{7E}\u{A8}\u{AF}\u{B4}\u{B8}\u{2C6}",
+    "\u{2C7}\u{2D8}\u{2D9}\u{2DB}\u{2DC}\u{2DD}\u{203E}\u{2190}\u{2192}\u{2212}\u{27F6}",
+);
+
+/// A script child of an under/over construct, with its style and operator text.
+pub struct AccentScript<'a> {
+    pub style: &'a ComputedValues,
+    pub operator: Option<&'a str>,
+}
 
 pub fn font_size(style: &ComputedValues) -> Au {
     Au::from_f32_px(style.get_font().font_size.computed_size().px())
@@ -26,8 +39,7 @@ pub fn is_cramped(style: &ComputedValues) -> bool {
     style.get_font().math_shift == MathShift::Compact
 }
 
-/// The `<mo>` attributes that override the dictionary, with `lspace` and `rspace` resolved against
-/// the operator's own font size.
+/// The `<mo>` attributes overriding the dictionary, with spaces resolved against its font size.
 /// <https://w3c.github.io/mathml-core/#dictionary-based-attributes>
 pub fn operator_attributes(style: &ComputedValues) -> (OperatorAttributes, Au) {
     let math = style.get_math();
@@ -61,10 +73,46 @@ fn specified_boolean(value: MathBoolean) -> Option<bool> {
     }
 }
 
-/// Whether a computed `accent` or `accentunder` asks for an accent.
+fn accent_operator(character: char) -> bool {
+    ACCENT_OPERATORS.contains(character)
+}
+
+fn accent_flag(parent: MathBoolean, child: Option<bool>) -> bool {
+    match parent {
+        MathBoolean::True => true,
+        MathBoolean::False => false,
+        MathBoolean::None => child.unwrap_or(false),
+    }
+}
+
+fn accent_child(script: AccentScript<'_>) -> Option<bool> {
+    match script.style.get_math().math_accent {
+        MathBoolean::True => Some(true),
+        MathBoolean::False => Some(false),
+        MathBoolean::None => {
+            let operator = script.operator?;
+            let mut characters = operator.chars();
+            let character = characters.next()?;
+            if characters.next().is_some() {
+                return Some(false);
+            }
+            Some(accent_operator(character))
+        }
+    }
+}
+
+/// The accent flags of an under/over construct, including legacy `mo@accent` defaults.
 /// <https://w3c.github.io/mathml-core/#underscripts-and-overscripts-munder-mover-munderover>
-pub fn is_true(value: &MathBoolean) -> bool {
-    matches!(value, MathBoolean::True)
+pub fn under_over_flags(
+    style: &ComputedValues,
+    under: Option<AccentScript<'_>>,
+    over: Option<AccentScript<'_>>,
+) -> UnderOverFlags {
+    let math = style.get_math();
+    UnderOverFlags {
+        accent: accent_flag(math.math_accent, over.and_then(accent_child)),
+        accent_under: accent_flag(math.math_accent_under, under.and_then(accent_child)),
+    }
 }
 
 /// The requested parameters of an `mpadded`, resolved against its font size.
@@ -103,9 +151,27 @@ pub fn mspace_length(value: &LengthPercentageOrAuto, font_size: Au) -> Au {
     }
 }
 
-/// The `linethickness` of an `mfrac`, `None` for the `FractionRuleThickness` default. A percentage
-/// resolves against that default, and the deprecated `thin`, `medium` and `thick` keep it. A
-/// negative thickness is no bar.
+/// The sizes requested by `mspace`, with percentages absent and negatives clamped to zero.
+/// <https://w3c.github.io/mathml-core/#space-mspace>
+pub fn mspace_parameters(style: &ComputedValues) -> SpaceParameters {
+    let math = style.get_math();
+    let font_size = font_size(style);
+    SpaceParameters {
+        width: mspace_length(&math.math_mspace_width, font_size),
+        ascent: mspace_length(&math.math_mspace_height, font_size),
+        descent: mspace_length(&math.math_mspace_depth, font_size),
+    }
+}
+
+/// The resolved `mspace` dimensions.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct SpaceParameters {
+    pub width: Au,
+    pub ascent: Au,
+    pub descent: Au,
+}
+
+/// The `mfrac` bar thickness, with percentages relative to `FractionRuleThickness`.
 /// <https://w3c.github.io/mathml-core/#fractions-mfrac>
 pub fn fraction_rule_thickness(style: &ComputedValues, font: &impl MathFont) -> Option<Au> {
     let MathLineThickness::Length(ref thickness) = style.get_math().math_linethickness else {

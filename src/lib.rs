@@ -9,6 +9,8 @@ mod dictionary_table {
 pub mod font;
 pub mod geometry;
 pub mod layout;
+pub mod mathml_italics;
 pub mod operator;
 pub mod stretch;
 pub mod style;
+pub mod unicode;

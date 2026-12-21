@@ -1,5 +1,5 @@
 use crate::dictionary::{Axis, OperatorProperties};
-use crate::font::{Glyph, GlyphPart, MathConstant, MathFont};
+use crate::font::{Glyph, GlyphAssembly, GlyphPart, MathConstant, MathFont};
 use crate::geometry::LogicalPoint;
 use crate::geometry::{LogicalSize, MathGlyphRun, PlacedGlyph};
 use crate::layout::StretchTarget;
@@ -20,6 +20,7 @@ pub enum StretchedGlyph {
         axis: Axis,
         parts: Vec<PlacedPart>,
         size: Au,
+        italic_correction: Au,
     },
 }
 
@@ -139,14 +140,26 @@ impl StretchedGlyph {
     /// How far the ink of the run reaches from its top, which is not always the height the font
     /// measured for the glyph along the stretch axis.
     pub fn ink_extent(&self, font: &impl MathFont) -> (Au, Au) {
-        let mut top = Au(0);
-        let mut bottom = Au(0);
+        let mut top: Option<Au> = None;
+        let mut bottom: Option<Au> = None;
         for placed in self.glyphs(font) {
             let ink = font.ink_bounds(placed.glyph);
-            top = top.min(placed.baseline - ink.ascent);
-            bottom = bottom.max(placed.baseline + ink.descent);
+            let glyph_top = placed.baseline - ink.ascent;
+            let glyph_bottom = placed.baseline + ink.descent;
+            top = Some(top.map_or(glyph_top, |top| top.min(glyph_top)));
+            bottom = Some(bottom.map_or(glyph_bottom, |bottom| bottom.max(glyph_bottom)));
         }
-        (top, bottom)
+        (top.unwrap_or(Au(0)), bottom.unwrap_or(Au(0)))
+    }
+
+    /// The italic correction of the glyph the font chose to paint.
+    pub fn italic_correction(&self, font: &impl MathFont) -> Au {
+        match self {
+            StretchedGlyph::Variant { glyph, .. } => font.italic_correction(*glyph),
+            StretchedGlyph::Assembly {
+                italic_correction, ..
+            } => *italic_correction,
+        }
     }
 
     /// The run to paint with its top at `origin` and its block extent at least `block_size`, which
@@ -170,6 +183,21 @@ pub fn large_operator_target(font: &impl MathFont) -> Au {
     // The spec's fallback for the constant is 0, leaving the glyph at its own size.
     font.constant(MathConstant::DisplayOperatorMinHeight)
         .unwrap_or(Au(0))
+}
+
+/// Raises the target a parent gave an operator to its display-size minimum.
+pub fn include_large_operator(
+    style: &ComputedValues,
+    font: &impl MathFont,
+    properties: Option<OperatorProperties>,
+    mut target: StretchTarget,
+) -> StretchTarget {
+    if let Some(large) = large_operator_stretch(style, font, properties) {
+        target.ascent = target.ascent.max(large.ascent);
+        target.descent = target.descent.max(large.descent);
+        target.inline = target.inline.max(large.inline);
+    }
+    target
 }
 
 /// The target a large operator is laid out with. In display style it grows to
@@ -254,8 +282,12 @@ pub fn stretch_target(
     };
     let scale_to = |size: Au| {
         let ratio = size.to_f32_px() / (target.ascent + target.descent).to_f32_px();
-        // A target that starts below the axis loses its ascent rather than keeping the axis height.
-        sized(size, (target.ascent - axis).scale_by(ratio) + axis)
+        // The spec clamps the part above the axis to zero before scaling, so an operator keeps the
+        // axis height even when its target is flatter than the axis.
+        sized(
+            size,
+            (target.ascent - axis).max(Au(0)).scale_by(ratio) + axis,
+        )
     };
     if min_size.is_some() && size <= Au(0) {
         // An empty target still has the minimum size, centred on the axis.
@@ -302,7 +334,7 @@ pub fn stretch(font: &impl MathFont, glyph: Glyph, axis: Axis, target: Au) -> St
     }
     if let Some(assembly) = font
         .assembly(glyph, axis)
-        .and_then(|parts| assemble(font, parts, target, axis))
+        .and_then(|assembly| assemble(font, assembly, target, axis))
     {
         return assembly;
     }
@@ -316,10 +348,11 @@ pub fn stretch(font: &impl MathFont, glyph: Glyph, axis: Axis, target: Au) -> St
 
 fn assemble(
     font: &impl MathFont,
-    parts: Vec<GlyphPart>,
+    assembly: GlyphAssembly,
     target: Au,
     axis: Axis,
 ) -> Option<StretchedGlyph> {
+    let parts = assembly.parts;
     let min_overlap = font.min_connector_overlap();
     let repeats = repetition_count(&parts, min_overlap, target)?;
     let parts = repeat_extenders(&parts, repeats);
@@ -355,6 +388,7 @@ fn assemble(
             })
             .collect(),
         size,
+        italic_correction: assembly.italic_correction,
     })
 }
 

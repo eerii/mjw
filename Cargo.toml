@@ -18,4 +18,4 @@ serde_json = "1"
 app_units = "0.7"
 euclid = "0.22"
 phf = { version = "0.14", features = ["macros"] }
-stylo = { git = "https://github.com/eerii/stylo", branch = "mathml" }
+stylo = { git = "https://github.com/servo/stylo", rev = "c8875e6aa6cd8b83afc1677fa6834c932b96d886" }

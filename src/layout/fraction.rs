@@ -13,6 +13,24 @@ pub struct FractionBar {
     pub device_pixel: Au,
 }
 
+/// A fraction bar spans the fraction's content box.
+/// <https://w3c.github.io/mathml-core/#fractions-mfrac>
+pub fn stretch_fraction(layout: &mut MathLayout, target: Au) {
+    let delta = target - layout.metrics.inline_size;
+    if delta <= Au(0) {
+        return;
+    }
+    let shift = delta / 2;
+    for child in &mut layout.children {
+        child.offset.x += shift;
+    }
+    for rule in &mut layout.rules {
+        rule.offset.x = Au(0);
+        rule.size.width = target;
+    }
+    layout.metrics.inline_size = target;
+}
+
 /// <https://w3c.github.io/mathml-core/#x3-3-2-1-fraction-with-nonzero-line-thickness>
 /// <https://w3c.github.io/mathml-core/#fraction-with-zero-line-thickness>
 ///

@@ -64,6 +64,19 @@ impl MathBoxMetrics {
             top_accent_attachment: self.top_accent_attachment,
         }
     }
+
+    /// The centre of a table is aligned with the math axis.
+    /// <https://w3c.github.io/mathml-core/#table-or-matrix-mtable>
+    pub fn center_on_math_axis(mut self, axis: Au) -> MathBoxMetrics {
+        let size = self.ascent + self.descent;
+        let centred = size / 2 + axis;
+        let shift = centred - self.ascent;
+        self.ascent = centred;
+        self.descent = size - centred;
+        self.ink_ascent += shift;
+        self.ink_descent -= shift;
+        self
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]

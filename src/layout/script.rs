@@ -2,6 +2,7 @@ use crate::dictionary::OperatorProperties;
 use crate::font::{Glyph, MathConstant, MathFont, constant_length};
 use crate::geometry::{LogicalPoint, MathBoxMetrics, MathLayout, PlacedChild};
 use crate::layout::{ChildLayout, push_runs};
+use crate::mathml_italics::map_char;
 use crate::stretch::large_operator_stretch;
 use app_units::Au;
 use style::properties::ComputedValues;
@@ -49,22 +50,27 @@ pub fn layout_script(
         cramped,
     } = script;
     let base_properties = properties.first().copied().flatten();
+    let space_after_script = constant_length(font, MathConstant::SpaceAfterScript);
+    // A large operator in display style grows to `DisplayOperatorMinHeight` here too.
+    // <https://w3c.github.io/mathml-core/#base-with-subscript>
+    let target = large_operator_stretch(style, font, base_properties);
+    let base = child_layout.layout_child(0, target);
     // The base's italic correction belongs to the subscript of a large operator and to the
     // superscript of any other base. It moves the script, not the base.
     // <https://w3c.github.io/mathml-core/#base-with-subscript>
-    let correction = base_glyph.map_or(Au(0), |glyph| font.italic_correction(glyph));
+    let correction = if base.glyphs.is_empty() {
+        base_glyph.map_or(base.metrics.italic_correction, |glyph| {
+            font.italic_correction(glyph)
+        })
+    } else {
+        base.metrics.italic_correction
+    };
     let (large_op_correction, italic_correction) =
         if base_properties.is_some_and(|properties| properties.large_op) {
             (correction, Au(0))
         } else {
             (Au(0), correction)
         };
-    let space_after_script = constant_length(font, MathConstant::SpaceAfterScript);
-    // A large operator in display style grows to `DisplayOperatorMinHeight` here too, not only
-    // inside a row.
-    // <https://w3c.github.io/mathml-core/#base-with-subscript>
-    let target = large_operator_stretch(style, font, base_properties);
-    let base = child_layout.layout_child(0, target);
     let subscript = matches!(
         kind,
         ScriptKind::Subscript | ScriptKind::SubscriptSuperscript
@@ -137,6 +143,26 @@ pub fn layout_script(
     }
 }
 
+/// The single character of a script's base, with `math-auto` applied to tokens.
+/// <https://w3c.github.io/mathml-core/#base-with-subscript>
+pub fn base_character(
+    operator: Option<&str>,
+    token: Option<char>,
+    math_auto: bool,
+) -> Option<char> {
+    if let Some(operator) = operator {
+        let mut characters = operator.chars();
+        let character = characters.next()?;
+        return characters.next().is_none().then_some(character);
+    }
+    let character = token?;
+    Some(if math_auto {
+        map_char(character).unwrap_or(character)
+    } else {
+        character
+    })
+}
+
 /// The subscript and superscript shifts of one sub/superscript pair, downwards and upwards.
 /// <https://w3c.github.io/mathml-core/#base-with-subscript-and-superscript>
 pub fn script_shifts(
@@ -163,19 +189,24 @@ pub fn script_shifts(
             )
             .max(base.ink_ascent - constant_length(font, MathConstant::SuperscriptBaselineDropMax))
     });
-    if let (Some(subscript), Some(down), Some(superscript), Some(up)) =
+    if let (Some(subscript), Some(mut down), Some(superscript), Some(mut up)) =
         (subscript, shift_down, superscript, shift_up)
     {
         let gap_min = constant_length(font, MathConstant::SubSuperscriptGapMin);
-        let lowest = subscript.ink_ascent - down + gap_min + superscript.ink_descent;
-        let highest = constant_length(font, MathConstant::SuperscriptBottomMaxWithSubscript)
-            + superscript.ink_descent;
-        let up = up.max(lowest).min(highest);
-        shift_up = Some(up);
         let gap = down - subscript.ink_ascent + up - superscript.ink_descent;
         if gap < gap_min {
-            shift_down = Some(down + gap_min - gap);
+            let delta = constant_length(font, MathConstant::SuperscriptBottomMaxWithSubscript)
+                - (up - superscript.ink_descent);
+            if delta > Au(0) {
+                up += delta.min(gap_min - gap);
+            }
+            let remaining = gap_min - (down - subscript.ink_ascent + up - superscript.ink_descent);
+            if remaining > Au(0) {
+                down += remaining;
+            }
         }
+        shift_down = Some(down);
+        shift_up = Some(up);
     }
     (shift_down, shift_up)
 }

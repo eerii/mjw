@@ -113,6 +113,12 @@ pub struct GlyphPart {
     pub extends: bool,
 }
 
+#[derive(Clone, Debug, PartialEq)]
+pub struct GlyphAssembly {
+    pub parts: Vec<GlyphPart>,
+    pub italic_correction: Au,
+}
+
 pub trait MathFont {
     /// The constants the font's MATH table leaves out, and the metrics they are derived from.
     /// <https://w3c.github.io/mathml-core/#layout-constants-mathconstants>
@@ -141,7 +147,7 @@ pub trait MathFont {
 
     /// How the MATH table assembles the glyph from parts along `axis`.
     /// <https://w3c.github.io/mathml-core/#algorithms-for-glyph-stretching>
-    fn assembly(&self, glyph: Glyph, axis: Axis) -> Option<Vec<GlyphPart>>;
+    fn assembly(&self, glyph: Glyph, axis: Axis) -> Option<GlyphAssembly>;
 
     /// The MATH table's minimum connector overlap.
     fn min_connector_overlap(&self) -> Au {
@@ -311,7 +317,7 @@ impl MathFont for FallbackFont {
         Vec::new()
     }
 
-    fn assembly(&self, _glyph: Glyph, _axis: Axis) -> Option<Vec<GlyphPart>> {
+    fn assembly(&self, _glyph: Glyph, _axis: Axis) -> Option<GlyphAssembly> {
         None
     }
 }
