@@ -40,6 +40,9 @@ fn kinds_and_slot_groups_follow_the_spec() {
     assert!(root[0].anonymous_row);
     assert_eq!(root[1].members, vec![1]);
     assert!(!root[1].anonymous_row);
+    let wide_root = Kind::Radical(true).slot_groups(3);
+    assert!(wide_root[0].anonymous_row);
+    assert!(wide_root[1..].iter().all(|group| !group.anonymous_row));
 
     let empty_padded = Kind::Padded.slot_groups(0);
     assert_eq!(empty_padded.len(), 1);
@@ -162,6 +165,7 @@ impl IntrinsicHost for IntrinsicTestHost {
     fn child_size(&self, _: usize) -> Option<IntrinsicSize> {
         Some(IntrinsicSize {
             inline_size: self.child_size,
+            italic_correction: Au(0),
             depends_on_block_constraints: false,
         })
     }

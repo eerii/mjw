@@ -63,7 +63,8 @@ pub struct RowOperator {
 /// A row's children and the operator metadata for each in-flow child.
 #[derive(Clone, Debug)]
 pub struct Row {
-    /// The child index of each in-flow position.
+    /// The direct child index of each in-flow position. A [`crate::geometry::PlacedChild`] `index`
+    /// is the position in this row's child list, not a direct child index.
     pub in_flow: Vec<usize>,
     pub operators: Vec<Option<RowOperator>>,
     pub children: Vec<RowChild>,

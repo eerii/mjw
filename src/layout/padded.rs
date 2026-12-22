@@ -33,7 +33,9 @@ impl PaddedLength {
 }
 
 /// An `mpadded` around its anonymous `mrow`. The requested parameters are taken as they are, so an
-/// absolute `height` below the inner one lets the content overflow.
+/// absolute `height` below the inner one lets the content overflow. The host supplies child 0 as
+/// the layout of the anonymous inner row, including an empty slot when the element has no
+/// in-flow children.
 /// <https://w3c.github.io/mathml-core/#inner-box-and-requested-parameters>
 /// <https://w3c.github.io/mathml-core/#layout-of-mpadded>
 pub fn layout_mpadded(child_layout: &impl ChildLayout, parameters: PaddedParameters) -> MathLayout {
@@ -42,14 +44,14 @@ pub fn layout_mpadded(child_layout: &impl ChildLayout, parameters: PaddedParamet
     // A negative requested size clamps to zero.
     // <https://w3c.github.io/mathml-core/#inner-box-and-requested-parameters>
     let height = parameters.height.resolve(metrics.ascent).max(Au(0));
-    // TODO: the spec would give an `mpadded` with no attributes the depth of its height. The inner
-    // line-descent keeps the child's box, as the reftests and both engines do, so the text needs fixing.
-    let depth = parameters.depth.resolve(metrics.descent).max(Au(0));
+    // The spec defaults the requested depth to the inner line-ascent, not the inner line-descent.
+    // <https://w3c.github.io/mathml-core/#inner-box-and-requested-parameters>
+    let depth = parameters.depth.resolve(metrics.ascent).max(Au(0));
     let voffset = parameters.voffset.resolve(Au(0));
     let lspace = parameters.lspace.resolve(Au(0)).max(Au(0));
     MathLayout {
         metrics: MathBoxMetrics {
-            inline_size: parameters.width.resolve(metrics.inline_size),
+            inline_size: parameters.width.resolve(metrics.inline_size).max(Au(0)),
             ascent: height,
             descent: depth,
             ink_ascent: (voffset + metrics.ink_ascent).max(Au(0)),

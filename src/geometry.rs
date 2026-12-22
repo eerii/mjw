@@ -81,6 +81,7 @@ impl MathBoxMetrics {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct PlacedChild {
+    /// The child's position in the in-flow list the algorithm was given.
     pub index: usize,
     pub offset: LogicalPoint,
 }

@@ -58,7 +58,7 @@ pub fn layout_radical(
         .max(surd_size + extra_ascender - ascent);
     let mut ink_ascent = radicand.metrics.ink_ascent.max(-surd_top);
     let mut ink_descent = radicand.metrics.ink_descent;
-    let mut radicand_inline_offset = surd_advance;
+    let mut prefix = Au(0);
     let index_offset = match kind {
         RadicalKind::SquareRoot => None,
         RadicalKind::Root => {
@@ -71,7 +71,7 @@ pub fn layout_radical(
             // against, the overbar and the surd included, not the radicand alone.
             let block_size = ascent + descent;
             let raise = Au::from_f32_px(block_size.to_f32_px() * percent);
-            radicand_inline_offset += before + index.metrics.inline_size + after;
+            prefix = before + index.metrics.inline_size + after;
             // The spec's baseline rule and its line-descent line disagree with its line-ascent
             // line, so this keeps the offset the line-ascent line implies.
             let offset = LogicalPoint::new(before, descent - raise);
@@ -82,6 +82,7 @@ pub fn layout_radical(
             Some(offset)
         }
     };
+    let radicand_inline_offset = prefix + surd_advance;
     let mut children = vec![PlacedChild {
         index: 0,
         offset: LogicalPoint::new(radicand_inline_offset, Au(0)),
@@ -108,7 +109,7 @@ pub fn layout_radical(
             size: LogicalSize::new(radicand.metrics.inline_size, rule_thickness),
         }],
         glyphs: surd
-            .map(|surd| surd.run(font, LogicalPoint::new(Au(0), surd_top), surd_height))
+            .map(|surd| surd.run(font, LogicalPoint::new(prefix, surd_top), surd_height))
             .into_iter()
             .collect(),
     }

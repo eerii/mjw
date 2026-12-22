@@ -11,10 +11,13 @@ use crate::layout::StretchTarget;
 use crate::layout::row::{RowChild, RowParent, operator_spacing};
 use crate::style::{mspace_parameters, padded_parameters};
 
-/// The max-content inline size of one child and whether it depends on block constraints.
+/// The max-content inline size of one child, its italic correction, and whether it depends on
+/// block constraints.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct IntrinsicSize {
     pub inline_size: Au,
+    /// The italic correction of a non-operator child, zero when it is not slanted.
+    pub italic_correction: Au,
     pub depends_on_block_constraints: bool,
 }
 
@@ -27,7 +30,7 @@ pub struct IntrinsicResult {
 
 /// The host operations the intrinsic size algorithm calls out to.
 pub trait IntrinsicHost {
-    /// The max-content inline size of the in-flow child at `position`.
+    /// The max-content inline size and italic correction of the in-flow child at `position`.
     fn child_size(&self, position: usize) -> Option<IntrinsicSize>;
 
     /// Lays out every in-flow child at the given inline container size, returning their metrics.
@@ -78,40 +81,38 @@ pub fn intrinsic_inline_size<H: IntrinsicHost>(
         has_scripts,
         stretch,
     } = row;
-    let mut content_size = Au(0);
     let mut depends_on_block_constraints = false;
     let mut child_metrics = Vec::with_capacity(children.len());
     for (position, child) in children.iter().enumerate() {
         let child_size = host.child_size(position);
         let inline_size = child_size.map_or(Au(0), |size| size.inline_size);
+        let italic_correction = match child {
+            RowChild::Operator { .. } => Au(0),
+            RowChild::Box { .. } => child_size.map_or(Au(0), |size| size.italic_correction),
+        };
         depends_on_block_constraints |=
             child_size.is_some_and(|size| size.depends_on_block_constraints);
-        content_size += inline_size;
         child_metrics.push(MathBoxMetrics {
             inline_size,
+            italic_correction,
             ..MathBoxMetrics::zero()
         });
-        // The spacing is a fraction of the operator's own font size, under the same rule as in
-        // the layout path, or the box reports a width it does not paint.
-        if let RowChild::Operator {
-            attributes,
-            font_size,
-            ..
-        } = child
-            && add_space
-        {
-            let (left, right) = operator_spacing(*font_size, properties[position], *attributes);
-            content_size += left + right;
-        }
     }
+    // The spacing is a fraction of the operator's own font size, and slanted children add their
+    // italic correction under the same rule as the layout path.
+    let mut content_size = row_inline_size(children, properties, add_space, &child_metrics);
     // A stretched operator reaches the tallest sibling, so the row needs block metrics that the
     // content sizes do not carry. Only worth laying out where an operator stretches.
     let stretches = children.iter().enumerate().any(|(position, child)| {
         matches!(child, RowChild::Operator { .. })
-            && properties[position].is_some_and(|properties| {
-                properties.large_op
-                    || (properties.stretchy && properties.stretch_axis == Axis::Block)
-            })
+            && properties
+                .get(position)
+                .copied()
+                .flatten()
+                .is_some_and(|properties| {
+                    properties.large_op
+                        || (properties.stretchy && properties.stretch_axis == Axis::Block)
+                })
     });
     // Laying a child out here needs a containing block the intrinsic pass does not have, so it
     // is only done when no child reads it. A percentage or aspect-ratio child keeps the sum.
@@ -121,6 +122,7 @@ pub fn intrinsic_inline_size<H: IntrinsicHost>(
         && let Some(metrics) = host.layout_children(content_size)
     {
         child_metrics = metrics;
+        content_size = row_inline_size(children, properties, add_space, &child_metrics);
     }
     // A square root or an `mpadded` wraps several children in one anonymous row, and the crate
     // reads one child for it, so the intrinsic size is the row's.
@@ -138,7 +140,10 @@ pub fn intrinsic_inline_size<H: IntrinsicHost>(
         // An `mspace` is as wide as its `width` attribute, and an `mpadded` as wide as its
         // requested width.
         Kind::Space => mspace_parameters(style).width.max(Au(0)),
-        Kind::Padded => padded_parameters(style).width.resolve(content_size),
+        Kind::Padded => padded_parameters(style)
+            .width
+            .resolve(content_size)
+            .max(Au(0)),
         _ => {
             // An element whose children do not fit its algorithm lays out as a row, and the
             // sum of its children's sizes is the width there is.
@@ -159,4 +164,45 @@ pub fn intrinsic_inline_size<H: IntrinsicHost>(
         inline_size: content_size,
         depends_on_block_constraints,
     }
+}
+
+fn row_inline_size(
+    children: &[RowChild],
+    properties: &[Option<OperatorProperties>],
+    add_space: bool,
+    metrics: &[MathBoxMetrics],
+) -> Au {
+    let mut inline_offset = Au(0);
+    let mut previous_italic = Au(0);
+    for (position, child) in children.iter().enumerate() {
+        let metric = metrics
+            .get(position)
+            .copied()
+            .unwrap_or_else(MathBoxMetrics::zero);
+        let italic = match child {
+            RowChild::Operator { .. } => Au(0),
+            RowChild::Box { .. } => metric.italic_correction,
+        };
+        let slanted = italic != Au(0);
+        if !slanted {
+            inline_offset += previous_italic;
+        }
+        if let RowChild::Operator {
+            attributes,
+            font_size,
+            ..
+        } = child
+            && add_space
+        {
+            let properties = properties.get(position).copied().flatten();
+            let (left, right) = operator_spacing(*font_size, properties, *attributes);
+            inline_offset += left;
+            inline_offset += metric.inline_size;
+            inline_offset += right;
+        } else {
+            inline_offset += metric.inline_size;
+        }
+        previous_italic = if slanted { italic } else { Au(0) };
+    }
+    inline_offset + previous_italic
 }

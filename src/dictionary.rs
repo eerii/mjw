@@ -28,6 +28,32 @@ pub struct OperatorProperties {
     pub movable_limits: bool,
 }
 
+/// A `minsize` or `maxsize` value. A percentage or a `calc()` mixing one resolves against the
+/// height of the unstretched glyph, so the host keeps it unresolved until the font has the glyph.
+/// <https://w3c.github.io/mathml-core/#layout-of-operators>
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum StretchSize {
+    Length(Au),
+    /// The ratio of a pure percentage, where `1.0` is `100%`.
+    Percentage(f32),
+    /// A `calc()` with both a length and a percentage part.
+    Calc {
+        length: Au,
+        ratio: f32,
+    },
+}
+
+impl StretchSize {
+    /// The used size for a glyph whose unstretched block size is `basis`.
+    pub fn resolve(self, basis: Au) -> Au {
+        match self {
+            StretchSize::Length(length) => length,
+            StretchSize::Percentage(ratio) => basis.scale_by(ratio),
+            StretchSize::Calc { length, ratio } => length + basis.scale_by(ratio),
+        }
+    }
+}
+
 /// The `<mo>` attributes that override the dictionary, with `lspace` and `rspace` resolved against
 /// the operator's own font size.
 /// <https://w3c.github.io/mathml-core/#dictionary-based-attributes>
@@ -42,10 +68,9 @@ pub struct OperatorAttributes {
     pub symmetric: Option<bool>,
     pub large_op: Option<bool>,
     pub movable_limits: Option<bool>,
-    /// The `minsize` and `maxsize` attributes, `None` when absent. The host resolves a percentage
-    /// against the height of the unstretched glyph, which only the font has.
-    pub min_size: Option<Au>,
-    pub max_size: Option<Au>,
+    /// The `minsize` and `maxsize` attributes, `None` when absent.
+    pub min_size: Option<StretchSize>,
+    pub max_size: Option<StretchSize>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]

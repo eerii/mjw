@@ -187,6 +187,8 @@ impl Kind {
                 members: (0..in_flow).collect(),
                 anonymous_row: true,
             }],
+            // The base of an indexed radical is still an embellished operator and follows the
+            // operator layout, so it is laid out as a one-child row like the square root base.
             Kind::Radical(true) if in_flow > 0 => {
                 let mut groups = vec![SlotGroup {
                     members: vec![0],

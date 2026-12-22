@@ -177,29 +177,37 @@ pub fn layout_under_over(
             flags.accent,
         )
     });
-    let inline_size = base
-        .metrics
-        .inline_size
-        .max(
-            under
-                .as_ref()
-                .map_or(Au(0), |under| under.metrics.inline_size),
-        )
-        .max(over.as_ref().map_or(Au(0), |over| over.metrics.inline_size));
-    let base_x = (inline_size - base.metrics.inline_size) / 2;
-    let under_x = |under: &MathBoxMetrics| (inline_size - under.inline_size) / 2;
-    // TODO: widening the box for an accent offset past the widest child waits for the spec's box widening.
-    let over_x = |over: &MathBoxMetrics| {
-        if flags.accent {
-            let attachment = base
-                .metrics
-                .top_accent_attachment
-                .unwrap_or(base.metrics.inline_size / 2);
-            base_x + attachment - over.inline_size / 2
-        } else {
-            (inline_size - over.inline_size) / 2
-        }
+    // The children share a centre at the origin, with the wide over or under script and the
+    // large-operator italic correction widening the box as the spec's min/max extrema do.
+    // <https://w3c.github.io/mathml-core/#base-with-underscript>
+    // <https://w3c.github.io/mathml-core/#base-with-overscript>
+    let correction = if limit {
+        base.metrics.italic_correction
+    } else {
+        Au(0)
     };
+    let base_half = base.metrics.inline_size / 2;
+    let mut max_right = base_half;
+    let mut min_left = -base_half;
+    if let Some(under) = &under {
+        let half = under.metrics.inline_size / 2;
+        max_right = max_right.max(half - correction / 2);
+        min_left = min_left.min(-half - correction / 2);
+    }
+    // `TopAccentAttachment` is the overscript's attachment point even when the accent attribute is
+    // not set, falling back to half its inline size.
+    // <https://w3c.github.io/mathml-core/#base-with-overscript>
+    let over_attachment =
+        |over: &MathBoxMetrics| over.top_accent_attachment.unwrap_or(over.inline_size / 2);
+    if let Some(over) = &over {
+        let attachment = over_attachment(&over.metrics);
+        max_right = max_right.max(over.metrics.inline_size - attachment + correction / 2);
+        min_left = min_left.min(-attachment + correction / 2);
+    }
+    let inline_size = max_right - min_left;
+    let base_x = -min_left - base_half;
+    let under_x = |under: &MathBoxMetrics| -min_left - under.inline_size / 2 - correction / 2;
+    let over_x = |over: &MathBoxMetrics| -min_left - over_attachment(over) + correction / 2;
     let mut children = vec![PlacedChild {
         index: 0,
         offset: LogicalPoint::new(base_x, Au(0)),
@@ -261,34 +269,24 @@ fn under_shift(
     stretchy_base: bool,
     accent: bool,
 ) -> (Au, Au) {
-    let (shift, extra) = if stretchy_base {
-        // The stretch stack constants read the underscript's margin box. The gap is the one
-        // OpenType names for the element below, `StretchStackGapBelowMin`, where the spec prose
-        // asks for `StretchStackGapAboveMin`. The reftests, Blink and OpenType agree.
-        // <https://learn.microsoft.com/en-us/typography/opentype/spec/math#mathconstants-table>
-        // <https://w3c.github.io/mathml-core/#base-with-underscript>
-        (
-            constant_length(font, MathConstant::StretchStackBottomShiftDown)
-                .max(constant_length(font, MathConstant::StretchStackGapBelowMin) + under.ascent),
-            Au(0),
-        )
-    } else if limit {
+    let (shift, extra) = if limit {
         // The limit case reads the ascent of the margin box, not the ink.
         let shift = constant_length(font, MathConstant::LowerLimitBaselineDropMin)
             .max(constant_length(font, MathConstant::LowerLimitGapMin) + under.ascent);
         (shift, Au(0))
+    } else if stretchy_base {
+        // <https://w3c.github.io/mathml-core/#base-with-underscript>
+        (
+            constant_length(font, MathConstant::StretchStackBottomShiftDown)
+                .max(constant_length(font, MathConstant::StretchStackGapAboveMin) + under.ascent),
+            Au(0),
+        )
     } else {
-        // TODO: the spec's middle case needs the inline stretch the host applies. The crate cannot read it yet.
-        // The bar gap separates the base's ink from the underscript's box, so the shift carries the
-        // ascent too.
-        // TODO: the spec's third case places the baseline by the base's ink line-descent plus
-        // UnderbarVerticalGap alone, so a script taller than the gap overlaps the base. The ascent
-        // term below is what the reftests and both engines expect, so the spec text needs fixing.
-        // <https://w3c.github.io/mathml-core/#figure-box-munder>
+        // <https://w3c.github.io/mathml-core/#base-with-underscript>
         let shift = if accent {
-            under.ascent
+            Au(0)
         } else {
-            constant_length(font, MathConstant::UnderbarVerticalGap) + under.ascent
+            constant_length(font, MathConstant::UnderbarVerticalGap)
         };
         let extra = constant_length(font, MathConstant::UnderbarExtraDescender);
         (shift, extra)
@@ -307,36 +305,29 @@ fn over_shift(
     stretchy_base: bool,
     accent: bool,
 ) -> (Au, Au) {
-    let (shift, extra) = if stretchy_base {
-        // The stretch stack constants read the overscript's margin box. The gap is the one
-        // OpenType names for the element above, `StretchStackGapAboveMin`, where the spec prose
-        // asks for `StretchStackGapBelowMin`. The reftests, Blink and OpenType agree.
-        // <https://learn.microsoft.com/en-us/typography/opentype/spec/math#mathconstants-table>
-        // <https://w3c.github.io/mathml-core/#base-with-overscript>
-        (
-            constant_length(font, MathConstant::StretchStackTopShiftUp)
-                .max(constant_length(font, MathConstant::StretchStackGapAboveMin) + over.descent),
-            Au(0),
-        )
-    } else if limit {
+    let (shift, extra) = if limit {
         // The limit case reads the descent of the margin box, not the ink.
         let shift = constant_length(font, MathConstant::UpperLimitBaselineRiseMin)
             .max(constant_length(font, MathConstant::UpperLimitGapMin) + over.descent);
         (shift, Au(0))
+    } else if stretchy_base {
+        // <https://w3c.github.io/mathml-core/#base-with-overscript>
+        (
+            constant_length(font, MathConstant::StretchStackTopShiftUp)
+                .max(constant_length(font, MathConstant::StretchStackGapBelowMin) + over.descent),
+            Au(0),
+        )
     } else if accent {
-        // The baseline stays `AccentBaseHeight` above the baseline, or clear of a taller base,
-        // which keeps the ink of a designed accent on the base. The accent's signed ink descent
-        // puts its painted bottom on the base ink top rather than its baseline.
+        // <https://w3c.github.io/mathml-core/#base-with-overscript>
         let height = constant_length(font, MathConstant::AccentBaseHeight);
         (
-            (height - base.ascent).max(Au(0)) + over.ink_descent,
+            (height - base.ascent).max(Au(0)),
             constant_length(font, MathConstant::OverbarExtraAscender),
         )
     } else {
-        // As under the base, the bar gap separates the box from the base's ink.
-        // <https://w3c.github.io/mathml-core/#figure-box-mover>
+        // <https://w3c.github.io/mathml-core/#base-with-overscript>
         (
-            constant_length(font, MathConstant::OverbarVerticalGap) + over.descent,
+            constant_length(font, MathConstant::OverbarVerticalGap),
             constant_length(font, MathConstant::OverbarExtraAscender),
         )
     };

@@ -2,7 +2,7 @@ use crate::dictionary::{Axis, OperatorAttributes, OperatorForm, OperatorProperti
 use crate::font::{Glyph, MathConstant, MathFont, constant_length};
 use crate::geometry::{LogicalPoint, MathBoxMetrics, MathLayout, PlacedChild};
 use crate::layout::{ChildLayout, StretchTarget, TokenShaper, push_runs};
-use crate::stretch::{Symmetry, large_operator_stretch, stretch, stretch_target};
+use crate::stretch::{Symmetry, glyph_block_size, large_operator_stretch, stretch, stretch_target};
 use app_units::Au;
 use style::properties::ComputedValues;
 
@@ -295,11 +295,14 @@ fn place(
     let mut glyphs = Vec::new();
     for (index, layout) in layouts.iter().enumerate() {
         let metrics = &layout.metrics;
-        // A stretched run is painted from its glyphs, not from the font's box, so it has none.
-        let italic = if layout.glyphs.is_empty() {
-            metrics.italic_correction
-        } else {
+        // A stretched run is painted from its glyphs, and an embellished operator is never slanted,
+        // since the row spaces it with its lspace and rspace.
+        let italic = if matches!(row_children[index], RowChild::Operator { .. })
+            || !layout.glyphs.is_empty()
+        {
             Au(0)
+        } else {
+            metrics.italic_correction
         };
         if italic == Au(0) {
             inline_offset += previous_italic;
@@ -365,13 +368,12 @@ pub fn stretched_operator(
         (true, true) => Symmetry::Grow,
         (true, false) => Symmetry::Move,
     };
-    let target = stretch_target(
-        symmetry,
-        attributes.min_size,
-        attributes.max_size,
-        axis,
-        target,
-    );
+    let basis = glyph_block_size(font, glyph);
+    let min_size = attributes
+        .min_size
+        .map_or(basis, |size| size.resolve(basis));
+    let max_size = attributes.max_size.map(|size| size.resolve(basis));
+    let target = stretch_target(symmetry, Some(min_size), max_size, axis, target);
     let stretched = stretch(font, glyph, Axis::Block, target.ascent + target.descent);
     let italic_correction = stretched.italic_correction(font);
     let (ink_start, ink_end) = stretched.ink_extent(font);
@@ -380,8 +382,9 @@ pub fn stretched_operator(
     // makes a fence straddle the axis.
     // <https://w3c.github.io/mathml-core/#layout-of-operators>
     let (mut ascent, mut descent) = if target.ascent + target.descent <= Au(0) {
-        // TODO: an operator with no target keeps its own height. That needs a box that can hold ink outside a zero one.
-        (height, Au(0))
+        // A zero target keeps the glyph's own ink height, centred on the math axis.
+        let half = height / 2;
+        (axis + half, (half - axis).max(Au(0)))
     } else {
         (target.ascent, target.descent)
     };

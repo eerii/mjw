@@ -6,7 +6,7 @@ use app_units::Au;
 /// <https://w3c.github.io/mathml-core/#space-mspace>
 pub fn layout_space(width: Au, height: Au, depth: Au) -> MathLayout {
     MathLayout::from_metrics(MathBoxMetrics::new(
-        width,
+        width.max(Au(0)),
         height.max(Au(0)),
         depth.max(Au(0)),
     ))

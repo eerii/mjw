@@ -7,7 +7,7 @@ use style::properties::ComputedValues;
 use style::values::computed::MathLineThickness;
 use style::values::computed::{LengthPercentageOrAuto, MathBoolean, MathForm, MathLength};
 
-use crate::dictionary::{OperatorAttributes, OperatorForm};
+use crate::dictionary::{OperatorAttributes, OperatorForm, StretchSize};
 use crate::font::{MathConstant, MathFont, constant_length};
 use crate::layout::padded::{PaddedLength, PaddedParameters};
 use crate::layout::row::{RowChild, RowParent, operator_properties};
@@ -57,10 +57,8 @@ pub fn operator_attributes(style: &ComputedValues) -> (OperatorAttributes, Au) {
         symmetric: specified_boolean(math.math_symmetric),
         large_op: specified_boolean(math.math_largeop),
         movable_limits: specified_boolean(math.math_movablelimits),
-        // TODO: a `minsize`/`maxsize` percentage should resolve against the glyph. It uses the font
-        // size until the operator is read with the font at hand.
-        min_size: math.math_minsize.to_used_value(font_size),
-        max_size: math.math_maxsize.to_used_value(font_size),
+        min_size: stretch_size(&math.math_minsize),
+        max_size: stretch_size(&math.math_maxsize),
     };
     (attributes, font_size)
 }
@@ -71,6 +69,26 @@ fn specified_boolean(value: MathBoolean) -> Option<bool> {
         MathBoolean::False => Some(false),
         MathBoolean::True => Some(true),
     }
+}
+
+fn stretch_size(value: &LengthPercentageOrAuto) -> Option<StretchSize> {
+    let LengthPercentageOrAuto::LengthPercentage(value) = value else {
+        return None;
+    };
+    if let Some(percentage) = value.to_percentage() {
+        return Some(StretchSize::Percentage(percentage.0));
+    }
+    if value.to_length().is_some() {
+        return Some(StretchSize::Length(value.to_used_value(Au(0))));
+    }
+    if !value.has_percentage() {
+        return None;
+    }
+    // A calc() is affine in its percentage basis, so two resolutions recover its two terms.
+    let length = value.to_used_value(Au(0));
+    let unit = value.to_used_value(Au::from_px(1));
+    let ratio = (unit - length).to_f32_px();
+    Some(StretchSize::Calc { length, ratio })
 }
 
 fn accent_operator(character: char) -> bool {
