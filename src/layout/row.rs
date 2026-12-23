@@ -69,6 +69,7 @@ pub fn layout_row(
         && let Some(index) = children
             .iter()
             .position(|child| matches!(child, RowChild::Operator { .. }))
+        && properties[index].is_some_and(|properties| properties.stretchy)
     {
         layouts[index] = shape(
             &children[index],
@@ -283,8 +284,8 @@ fn row_stretch_target(
     for (index, layout) in layouts.iter().enumerate() {
         if !stretches_block(properties, index) {
             plain = true;
-            ascent = ascent.max(layout.metrics.ink_ascent);
-            descent = descent.max(layout.metrics.ink_descent);
+            ascent = ascent.max(layout.metrics.ascent);
+            descent = descent.max(layout.metrics.descent);
         }
         // Only an operator stretched along the inline axis reaches for the width of the row, so
         // only that one is left out of the width the row gives it.
@@ -294,8 +295,8 @@ fn row_stretch_target(
     }
     if !plain {
         for layout in layouts {
-            ascent = ascent.max(layout.metrics.ink_ascent);
-            descent = descent.max(layout.metrics.ink_descent);
+            ascent = ascent.max(layout.metrics.ascent);
+            descent = descent.max(layout.metrics.descent);
         }
     }
     StretchTarget {

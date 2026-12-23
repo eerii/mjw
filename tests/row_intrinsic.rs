@@ -541,7 +541,7 @@ fn row_wrapper_forwards_its_parent_stretch_unchanged() {
 }
 
 #[test]
-fn row_block_stretch_target_uses_ink_and_includes_inline_stretchy_children() {
+fn row_block_stretch_target_includes_inline_stretchy_children() {
     let font = TestFont::new();
     let style = style();
     let children = [
@@ -567,8 +567,8 @@ fn row_block_stretch_target_uses_ink_and_includes_inline_stretchy_children() {
         &layouts,
     );
     let expected = StretchTarget {
-        ascent: px(18.0),
-        descent: px(6.0),
+        ascent: px(6.0),
+        descent: px(2.0),
         inline: Au(0),
     };
     assert!(

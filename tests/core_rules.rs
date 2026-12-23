@@ -229,11 +229,18 @@ fn unicode_bidi_mirroring() {
 }
 
 #[test]
-fn a_stretchy_wrapper_is_not_replaced_by_a_glyph_run() {
+fn a_block_stretchy_wrapper_is_not_replaced_by_a_glyph_run() {
     let mut tree = Tree::new(false, Role::Wrapper, false);
-    let operator = tree.add_operator("\u{2192}".to_owned(), Arc::new(initial_style()));
+    let operator = tree.add_operator("(".to_owned(), Arc::new(initial_style()));
     let child = tree.push_node(Some(operator), false, Role::Token, false, Vec::new());
     tree.add_child(child, true);
     assert!(tree.core_operator(child).expect("<mo>").replaces);
     assert!(!tree.core_operator(0).expect("wrapper").replaces);
+
+    let mut inline_tree = Tree::new(false, Role::Wrapper, false);
+    let operator = inline_tree.add_operator("\u{2192}".to_owned(), Arc::new(initial_style()));
+    let child = inline_tree.push_node(Some(operator), false, Role::Token, false, Vec::new());
+    inline_tree.add_child(child, true);
+    assert!(inline_tree.core_operator(child).expect("<mo>").replaces);
+    assert!(inline_tree.core_operator(0).expect("wrapper").replaces);
 }
