@@ -2,7 +2,7 @@ use crate::font::{MathConstant, MathFont, constant_length};
 use crate::geometry::{
     LogicalPoint, LogicalSize, MathBoxMetrics, MathLayout, MathRule, PlacedChild,
 };
-use crate::layout::{ChildLayout, snap_rule_thickness};
+use crate::layout::{ChildLayout, StretchTarget, push_runs, snap_rule_thickness};
 use app_units::Au;
 use style::computed_values::math_style::T as MathStyle;
 use style::properties::ComputedValues;
@@ -24,6 +24,9 @@ pub fn stretch_fraction(layout: &mut MathLayout, target: Au) {
     for child in &mut layout.children {
         child.offset.x += shift;
     }
+    for run in &mut layout.glyphs {
+        run.origin.x += shift;
+    }
     for rule in &mut layout.rules {
         rule.offset.x = Au(0);
         rule.size.width = target;
@@ -40,6 +43,7 @@ pub fn layout_fraction(
     font: &impl MathFont,
     bar: FractionBar,
     child_layout: &impl ChildLayout,
+    stretch: Option<StretchTarget>,
 ) -> MathLayout {
     let FractionBar {
         thickness: rule_thickness,
@@ -47,14 +51,14 @@ pub fn layout_fraction(
     } = bar;
     let display_style = style.get_font().math_style != MathStyle::Compact;
     let axis_height = constant_length(font, MathConstant::AxisHeight);
-    // A thickness of zero asks for no bar at all, its own algorithm.
-    let without_bar = rule_thickness == Some(Au(0));
     let rule_thickness = snap_rule_thickness(
         rule_thickness
             .unwrap_or_else(|| constant_length(font, MathConstant::FractionRuleThickness)),
         device_pixel,
     );
-    let numerator = child_layout.layout_child(0, None);
+    // A resolved thickness of zero asks for no bar at all, its own algorithm.
+    let without_bar = rule_thickness == Au(0);
+    let numerator = child_layout.layout_child(0, stretch);
     let denominator = child_layout.layout_child(1, None);
     let (numerator_shift, denominator_shift) = if without_bar {
         stack_shifts(
@@ -108,22 +112,39 @@ pub fn layout_fraction(
         .metrics
         .inline_size
         .max(denominator.metrics.inline_size);
+    let numerator_offset = LogicalPoint::new(
+        (inline_size - numerator.metrics.inline_size) / 2,
+        -numerator_shift,
+    );
+    let denominator_offset = LogicalPoint::new(
+        (inline_size - denominator.metrics.inline_size) / 2,
+        denominator_shift,
+    );
     let children = vec![
         PlacedChild {
             index: 0,
-            offset: LogicalPoint::new(
-                (inline_size - numerator.metrics.inline_size) / 2,
-                -numerator_shift,
-            ),
+            offset: numerator_offset,
         },
         PlacedChild {
             index: 1,
-            offset: LogicalPoint::new(
-                (inline_size - denominator.metrics.inline_size) / 2,
-                denominator_shift,
-            ),
+            offset: denominator_offset,
         },
     ];
+    let mut glyphs = Vec::new();
+    push_runs(
+        &mut glyphs,
+        &numerator,
+        0,
+        numerator_offset.x,
+        numerator_offset.y,
+    );
+    push_runs(
+        &mut glyphs,
+        &denominator,
+        1,
+        denominator_offset.x,
+        denominator_offset.y,
+    );
     let rules = if rule_thickness > Au(0) {
         vec![MathRule {
             offset: LogicalPoint::new(Au(0), -axis_height - rule_thickness / 2),
@@ -144,7 +165,7 @@ pub fn layout_fraction(
         },
         children,
         rules,
-        glyphs: Vec::new(),
+        glyphs,
     }
 }
 

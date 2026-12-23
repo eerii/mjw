@@ -8,9 +8,11 @@ use mjw::layout::row::{RowChild, RowParent};
 use mjw::layout::script::base_character;
 use mjw::layout::{StretchTarget, content_offset};
 use mjw::mathml_italics::map_char;
+use mjw::operator::Tree;
 use mjw::style::{AccentScript, under_over_flags};
 use style::properties::ComputedValues;
 use style::properties::style_structs::Font;
+use style::servo_arc::Arc;
 
 fn initial_style() -> ComputedValues {
     ComputedValues::initial_values_with_font_override(Font::initial_values())
@@ -224,4 +226,14 @@ fn unicode_bidi_mirroring() {
     assert_eq!(mjw::unicode::bidi_mirrored('('), Some(')'));
     assert_eq!(mjw::unicode::bidi_mirrored(')'), Some('('));
     assert_eq!(mjw::unicode::bidi_mirrored('a'), None);
+}
+
+#[test]
+fn a_stretchy_wrapper_is_not_replaced_by_a_glyph_run() {
+    let mut tree = Tree::new(false, Role::Wrapper, false);
+    let operator = tree.add_operator("\u{2192}".to_owned(), Arc::new(initial_style()));
+    let child = tree.push_node(Some(operator), false, Role::Token, false, Vec::new());
+    tree.add_child(child, true);
+    assert!(tree.core_operator(child).expect("<mo>").replaces);
+    assert!(!tree.core_operator(0).expect("wrapper").replaces);
 }

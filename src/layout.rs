@@ -142,7 +142,7 @@ pub fn layout_element<C: ChildLayout + TokenShaper>(
             Some(mut scripts) => {
                 scripts.base_glyph = base_glyph;
                 scripts.base_properties = properties.first().copied().flatten();
-                layout_multiscripts(style, font, children, scripts)
+                layout_multiscripts(style, font, children, scripts, stretch)
             }
             None => layout_row(
                 style,
@@ -166,6 +166,7 @@ pub fn layout_element<C: ChildLayout + TokenShaper>(
                     device_pixel,
                 },
                 children,
+                stretch,
             );
             if let Some(target) = containing_inline_size {
                 stretch_fraction(&mut layout, target);
@@ -180,6 +181,7 @@ pub fn layout_element<C: ChildLayout + TokenShaper>(
                 kind,
                 properties,
                 base_glyph,
+                stretch,
                 cramped: is_cramped(style),
             },
         ),

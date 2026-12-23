@@ -2,8 +2,8 @@ use crate::dictionary::OperatorProperties;
 use crate::font::{Glyph, MathConstant, MathFont, constant_length};
 use crate::geometry::{LogicalPoint, MathLayout, PlacedChild};
 use crate::layout::script::script_shifts;
-use crate::layout::{ChildLayout, push_runs};
-use crate::stretch::large_operator_stretch;
+use crate::layout::{ChildLayout, StretchTarget, push_runs};
+use crate::stretch::{large_operator_stretch, merge_large_operator_target};
 use crate::style::is_cramped;
 use app_units::Au;
 use style::properties::ComputedValues;
@@ -52,11 +52,15 @@ pub fn layout_multiscripts(
     font: &impl MathFont,
     child_layout: &impl ChildLayout,
     children: Multiscripts,
+    stretch: Option<StretchTarget>,
 ) -> MathLayout {
     let cramped = is_cramped(style);
     let space_after_script = constant_length(font, MathConstant::SpaceAfterScript);
     let base_properties = children.base_properties;
-    let target = large_operator_stretch(style, font, base_properties);
+    let target = merge_large_operator_target(
+        large_operator_stretch(style, font, base_properties),
+        stretch,
+    );
     let base = child_layout.layout_child(0, target);
     let correction = if base.glyphs.is_empty() {
         children

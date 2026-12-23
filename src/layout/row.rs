@@ -54,12 +54,31 @@ pub fn layout_row(
         children,
         stretch,
     } = row;
+    let stretch = stretch.filter(|target| !target.is_empty());
     let properties = operator_properties(parent, children);
     let mut layouts: Vec<MathLayout> = children
         .iter()
         .enumerate()
         .map(|(index, child)| shape(child, index, None, child_layout, token_shaper))
         .collect();
+    // An embellished operator that receives a stretch constraint hands it unchanged to its core
+    // operator child, leaving the space-like children alone.
+    // <https://w3c.github.io/mathml-core/#algorithm-for-stretching-operators-along-the-block-axis>
+    if let Some(stretch) = stretch
+        && is_operator_row(children)
+        && let Some(index) = children
+            .iter()
+            .position(|child| matches!(child, RowChild::Operator { .. }))
+    {
+        layouts[index] = shape(
+            &children[index],
+            index,
+            Some(stretch),
+            child_layout,
+            token_shaper,
+        );
+        return place(add_space, children, &properties, &layouts);
+    }
     // A large operator grows to the height the font gives it rather than to the row, so it is
     // sized before the row stretches its other operators.
     for index in 0..children.len() {
@@ -151,17 +170,25 @@ pub fn adds_space(is_math: bool, has_core_operator: bool) -> bool {
     is_math || !has_core_operator
 }
 
-/// Whether a token that stretches along the block axis needs the child laid out again.
+/// Whether a token that stretches needs the child laid out again.
 pub fn needs_block_stretch(
     properties: Option<OperatorProperties>,
     stretch: Option<StretchTarget>,
     in_flow_len: usize,
     external_stretch: bool,
 ) -> bool {
-    let block_target = stretch.is_some_and(|target| target.ascent + target.descent > Au(0));
-    let stretchy_block = properties
-        .is_some_and(|properties| properties.stretchy && properties.stretch_axis == Axis::Block);
-    stretchy_block && block_target && (in_flow_len > 1 || external_stretch)
+    let (Some(properties), Some(target)) = (properties, stretch) else {
+        return false;
+    };
+    if !properties.stretchy {
+        return false;
+    }
+    match properties.stretch_axis {
+        Axis::Block => {
+            target.ascent + target.descent > Au(0) && (in_flow_len > 1 || external_stretch)
+        }
+        Axis::Inline => target.inline > Au(0),
+    }
 }
 
 /// The `lspace` and `rspace` around an operator, from the attributes when present and from the
@@ -205,7 +232,19 @@ fn form_for(parent: RowParent, counted: &[usize], index: usize) -> OperatorForm 
 }
 
 fn is_stretchy(properties: &[Option<OperatorProperties>], index: usize) -> bool {
-    properties[index].is_some_and(|properties| properties.stretchy)
+    properties
+        .get(index)
+        .copied()
+        .flatten()
+        .is_some_and(|properties| properties.stretchy)
+}
+
+fn stretches_block(properties: &[Option<OperatorProperties>], index: usize) -> bool {
+    properties
+        .get(index)
+        .copied()
+        .flatten()
+        .is_some_and(|properties| properties.stretchy && properties.stretch_axis == Axis::Block)
 }
 
 pub fn is_operator_row(children: &[RowChild]) -> bool {
@@ -242,10 +281,10 @@ fn row_stretch_target(
     let mut inline = Au(0);
     let mut plain = false;
     for (index, layout) in layouts.iter().enumerate() {
-        if !is_stretchy(properties, index) {
+        if !stretches_block(properties, index) {
             plain = true;
-            ascent = ascent.max(layout.metrics.ascent);
-            descent = descent.max(layout.metrics.descent);
+            ascent = ascent.max(layout.metrics.ink_ascent);
+            descent = descent.max(layout.metrics.ink_descent);
         }
         // Only an operator stretched along the inline axis reaches for the width of the row, so
         // only that one is left out of the width the row gives it.
@@ -255,8 +294,8 @@ fn row_stretch_target(
     }
     if !plain {
         for layout in layouts {
-            ascent = ascent.max(layout.metrics.ascent);
-            descent = descent.max(layout.metrics.descent);
+            ascent = ascent.max(layout.metrics.ink_ascent);
+            descent = descent.max(layout.metrics.ink_descent);
         }
     }
     StretchTarget {
@@ -289,8 +328,8 @@ fn place(
     let mut previous_italic = Au(0);
     let mut ascent = Au(0);
     let mut descent = Au(0);
-    let mut ink_ascent = Au(0);
-    let mut ink_descent = Au(0);
+    let mut ink_ascent: Option<Au> = None;
+    let mut ink_descent: Option<Au> = None;
     let mut children = Vec::with_capacity(layouts.len());
     let mut glyphs = Vec::new();
     for (index, layout) in layouts.iter().enumerate() {
@@ -328,16 +367,20 @@ fn place(
         previous_italic = italic;
         ascent = ascent.max(metrics.ascent);
         descent = descent.max(metrics.descent);
-        ink_ascent = ink_ascent.max(metrics.ink_ascent);
-        ink_descent = ink_descent.max(metrics.ink_descent);
+        ink_ascent = Some(ink_ascent.map_or(metrics.ink_ascent, |highest| {
+            highest.max(metrics.ink_ascent)
+        }));
+        ink_descent = Some(ink_descent.map_or(metrics.ink_descent, |lowest| {
+            lowest.max(metrics.ink_descent)
+        }));
     }
     MathLayout {
         metrics: MathBoxMetrics {
             inline_size: inline_offset + previous_italic,
             ascent,
             descent,
-            ink_ascent,
-            ink_descent,
+            ink_ascent: ink_ascent.unwrap_or(Au(0)),
+            ink_descent: ink_descent.unwrap_or(Au(0)),
             italic_correction: previous_italic,
             top_accent_attachment: None,
         },

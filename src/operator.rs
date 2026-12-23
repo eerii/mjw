@@ -5,7 +5,7 @@ use app_units::Au;
 use style::properties::ComputedValues;
 use style::servo_arc::Arc;
 
-use crate::dictionary::{Axis, OperatorAttributes, OperatorForm, OperatorProperties, properties};
+use crate::dictionary::{OperatorAttributes, OperatorForm, OperatorProperties, properties};
 use crate::element::{Role, Wrapper};
 use crate::layout::row::{RowChild, RowParent, operator_properties};
 use crate::style::operator_attributes;
@@ -222,11 +222,10 @@ pub fn core_operator(nodes: &[Node], operators: &[Operator], node: usize) -> Opt
         data.attributes.form.unwrap_or(OperatorForm::Infix),
         data.attributes.form.is_some(),
     );
-    // A block-stretchy or large operator still spaces the parent row, but the wrapper lays out
-    // around the stretch, so no glyph run stands in for it.
-    let stretches = found.stretchy && found.stretch_axis == Axis::Block;
+    // A stretchy or large operator still spaces the parent row, but the wrapper lays out around
+    // the stretch, so no glyph run stands in for it.
     Some(CoreOperator {
         operator: core.operator,
-        replaces: core.replaces && !found.large_op && !stretches,
+        replaces: core.replaces && !found.large_op && !found.stretchy,
     })
 }

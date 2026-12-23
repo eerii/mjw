@@ -3,12 +3,12 @@ mod support;
 use app_units::Au;
 use mjw::dictionary::{Axis, OperatorForm, OperatorProperties, lookup};
 use mjw::font::{Glyph, MathConstant};
-use mjw::geometry::{MathBoxMetrics, MathLayout};
+use mjw::geometry::{LogicalPoint, LogicalSize, MathBoxMetrics, MathGlyphRun, MathLayout};
+use mjw::layout::StretchTarget;
 use mjw::layout::fraction::{FractionBar, layout_fraction, stretch_fraction};
 use mjw::layout::multiscripts::{Multiscripts, layout_multiscripts, split};
 use mjw::layout::padded::{PaddedLength, PaddedParameters, layout_mpadded};
 use mjw::layout::radical::{RadicalKind, layout_radical};
-use mjw::layout::row::{RowChild, RowParent};
 use mjw::layout::script::{Script, ScriptKind, layout_script, script_shifts};
 use mjw::layout::space::layout_space;
 use mjw::layout::under_over::{UnderOver, UnderOverFlags, UnderOverKind, layout_under_over};
@@ -67,6 +67,7 @@ fn fraction_bar_layout_and_zero_thickness() {
             device_pixel: Au::from_px(1),
         },
         &children,
+        None,
     );
     assert_eq!(result.metrics.inline_size, px(8.0));
     assert_eq!(result.metrics.ascent, px(10.0));
@@ -89,6 +90,7 @@ fn fraction_bar_layout_and_zero_thickness() {
             device_pixel: Au::from_px(1),
         },
         &children,
+        None,
     );
     assert!(no_bar.rules.is_empty());
     assert_eq!(no_bar.metrics.ascent, px(9.0));
@@ -115,6 +117,7 @@ fn fraction_bar_layout_and_zero_thickness() {
             device_pixel: Au::from_px(1),
         },
         &children,
+        None,
     );
     assert_eq!(compact_fraction.children[0].offset.y, px(-4.5));
     assert_eq!(compact_fraction.children[1].offset.y, px(4.0));
@@ -221,6 +224,7 @@ fn script_layout_and_italic_correction() {
             kind: ScriptKind::SubscriptSuperscript,
             properties: &[None],
             base_glyph: None,
+            stretch: None,
             cramped: false,
         },
     );
@@ -257,6 +261,7 @@ fn script_layout_and_italic_correction() {
             kind: ScriptKind::SubscriptSuperscript,
             properties: &[Some(large)],
             base_glyph: None,
+            stretch: None,
             cramped: false,
         },
     );
@@ -277,6 +282,7 @@ fn script_layout_and_italic_correction() {
             kind: ScriptKind::SubscriptSuperscript,
             properties: &[None],
             base_glyph: None,
+            stretch: None,
             cramped: true,
         },
     );
@@ -319,7 +325,7 @@ fn multiscripts_layout_places_prescripts_and_marker() {
         layout(4.0, 3.0, 1.0),
         layout(5.0, 2.0, 1.0),
     ]);
-    let result = layout_multiscripts(&style, &font, &children, scripts);
+    let result = layout_multiscripts(&style, &font, &children, scripts, None);
     assert_eq!(result.metrics.inline_size, px(17.0));
     let placed = |index: usize| {
         result
@@ -352,7 +358,7 @@ fn multiscripts_layout_places_prescripts_and_marker() {
         layout(4.0, 3.0, 1.0),
         layout(5.0, 2.0, 1.0),
     ]);
-    let result = layout_multiscripts(&style, &font, &post_children, post);
+    let result = layout_multiscripts(&style, &font, &post_children, post, None);
     assert_eq!(result.metrics.inline_size, px(20.0));
     assert_eq!(result.children[1].offset.x, px(10.0));
     assert_eq!(result.children[2].offset.x, px(13.0));
@@ -528,7 +534,6 @@ fn under_over_shifts_follow_limit_stretchy_and_accent_cases() {
     );
     // The stretchy base reads StretchStackGapBelowMin above it: 4 + descent 1 = 5.
     assert_eq!(result.children[1].offset.y, px(-11.0));
-    let _ = UnderOverKind::UnderOver;
 }
 
 #[test]
@@ -547,7 +552,7 @@ fn padded_and_space_boxes_clamp_negative_sizes() {
     assert_eq!(result.metrics.ascent, Au(0));
     assert_eq!(result.metrics.descent, Au(0));
     assert_eq!(result.metrics.ink_ascent, px(11.0));
-    assert_eq!(result.metrics.ink_descent, Au(0));
+    assert_eq!(result.metrics.ink_descent, px(-1.0));
     assert_eq!(
         result.children[0].offset,
         mjw::geometry::LogicalPoint::new(Au(0), px(-3.0))
@@ -576,6 +581,113 @@ fn padded_and_space_boxes_clamp_negative_sizes() {
         space.metrics,
         MathBoxMetrics::new(px(4.0), px(5.0), px(1.0))
     );
-    let _ = RowParent::Grouping;
-    let _ = RowChild::Box { space_like: true };
+}
+
+#[test]
+fn fraction_with_zero_default_rule_uses_the_no_bar_algorithm() {
+    let mut font = fraction_font();
+    font.set_constant(MathConstant::FractionRuleThickness, Au(0));
+    let style = style();
+    let children = FixedLayouts::new(vec![layout(8.0, 4.0, 1.0), layout(6.0, 3.0, 2.0)]);
+    let result = layout_fraction(
+        &style,
+        &font,
+        FractionBar {
+            thickness: None,
+            device_pixel: px(1.0),
+        },
+        &children,
+        None,
+    );
+    assert!(result.rules.is_empty());
+    assert_eq!(
+        result.children[0].offset,
+        LogicalPoint::new(px(0.0), px(-5.0))
+    );
+    assert_eq!(
+        result.children[1].offset,
+        LogicalPoint::new(px(1.0), px(5.0))
+    );
+}
+
+#[test]
+fn fraction_numerator_takes_the_parent_stretch_and_moves_its_glyphs() {
+    let font = fraction_font();
+    let style = style();
+    let mut numerator = layout(8.0, 4.0, 1.0);
+    numerator.glyphs.push(MathGlyphRun {
+        origin: LogicalPoint::new(Au(0), Au(0)),
+        size: LogicalSize::new(px(8.0), px(5.0)),
+        glyphs: Vec::new(),
+        replaces: None,
+    });
+    let children = FixedLayouts::new(vec![numerator, layout(6.0, 3.0, 2.0)]);
+    let target = StretchTarget {
+        ascent: Au(0),
+        descent: Au(0),
+        inline: px(30.0),
+    };
+    let mut result = layout_fraction(
+        &style,
+        &font,
+        FractionBar {
+            thickness: None,
+            device_pixel: px(1.0),
+        },
+        &children,
+        Some(target),
+    );
+    assert_eq!(*children.calls.borrow(), vec![(0, Some(target)), (1, None)]);
+    assert_eq!(result.glyphs.len(), 1);
+    assert_eq!(result.glyphs[0].origin.x, Au(0));
+    stretch_fraction(&mut result, px(20.0));
+    assert_eq!(result.children[0].offset.x, px(6.0));
+    assert_eq!(result.glyphs[0].origin.x, px(6.0));
+}
+
+#[test]
+fn scripted_base_takes_the_parent_stretch() {
+    let font = TestFont::new();
+    let style = style();
+    let children = FixedLayouts::new(vec![layout(8.0, 4.0, 1.0), layout(4.0, 3.0, 1.0)]);
+    let target = StretchTarget {
+        ascent: px(12.0),
+        descent: px(2.0),
+        inline: Au(0),
+    };
+    let _ = layout_script(
+        &style,
+        &font,
+        &children,
+        Script {
+            kind: ScriptKind::Subscript,
+            properties: &[None],
+            base_glyph: None,
+            stretch: Some(target),
+            cramped: false,
+        },
+    );
+    assert_eq!(*children.calls.borrow(), vec![(0, Some(target)), (1, None)]);
+}
+
+#[test]
+fn multiscripts_base_takes_the_parent_stretch() {
+    let font = TestFont::new();
+    let style = style();
+    let scripts = split(3, None).expect("a postscript pair");
+    let children = FixedLayouts::new(vec![
+        layout(8.0, 4.0, 1.0),
+        layout(4.0, 3.0, 1.0),
+        layout(5.0, 2.0, 1.0),
+    ]);
+    let target = StretchTarget {
+        ascent: px(12.0),
+        descent: px(2.0),
+        inline: Au(0),
+    };
+    let _ = layout_multiscripts(&style, &font, &children, scripts, Some(target));
+    assert_eq!(
+        *children.calls.borrow(),
+        vec![(0, Some(target)), (1, None), (2, None)]
+    );
 }

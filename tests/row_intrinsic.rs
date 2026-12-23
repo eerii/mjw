@@ -7,7 +7,7 @@ use mjw::font::MathConstant;
 use mjw::geometry::{MathBoxMetrics, MathLayout};
 use mjw::layout::Element;
 use mjw::layout::intrinsic::{IntrinsicHost, IntrinsicRow, IntrinsicSize, intrinsic_inline_size};
-use mjw::layout::row::{Row, RowChild, RowParent, layout_row};
+use mjw::layout::row::{Row, RowChild, RowParent, layout_row, needs_block_stretch};
 use mjw::layout::{StretchTarget, layout_element};
 use support::{FixedLayouts, TestFont, px, style};
 
@@ -15,6 +15,30 @@ fn layout(width: f32, ascent: f32, descent: f32, italic: f32) -> MathLayout {
     let mut metrics = MathBoxMetrics::new(px(width), px(ascent), px(descent));
     metrics.italic_correction = px(italic);
     MathLayout::from_metrics(metrics)
+}
+
+fn layout_with_ink(
+    width: f32,
+    ascent: f32,
+    descent: f32,
+    ink_ascent: f32,
+    ink_descent: f32,
+) -> MathLayout {
+    let mut metrics = MathBoxMetrics::new(px(width), px(ascent), px(descent));
+    metrics.ink_ascent = px(ink_ascent);
+    metrics.ink_descent = px(ink_descent);
+    MathLayout::from_metrics(metrics)
+}
+
+fn operator_child_with_form(text: &str, form: OperatorForm) -> RowChild {
+    RowChild::Operator {
+        text: text.to_owned(),
+        attributes: OperatorAttributes {
+            form: Some(form),
+            ..OperatorAttributes::default()
+        },
+        font_size: px(18.0),
+    }
 }
 
 fn operator_child(text: &str, font_size: f32) -> RowChild {
@@ -476,4 +500,145 @@ fn element_dispatches_row_and_space_and_falls_back_when_children_do_not_fit() {
     );
     assert_eq!(space.metrics, MathBoxMetrics::zero());
     assert_eq!(Axis::Block, lookup("+", OperatorForm::Infix).stretch_axis);
+}
+
+#[test]
+fn row_wrapper_forwards_its_parent_stretch_unchanged() {
+    let font = TestFont::new();
+    let style = style();
+    let children = [
+        RowChild::Box { space_like: true },
+        operator_child("\u{2192}", 18.0),
+    ];
+    let layouts = FixedLayouts::new(vec![
+        layout(100.0, 50.0, 10.0, 0.0),
+        layout(10.0, 8.0, 2.0, 0.0),
+    ]);
+    let target = StretchTarget {
+        ascent: px(5.0),
+        descent: px(4.0),
+        inline: px(20.0),
+    };
+    let result = layout_row(
+        &style,
+        &font,
+        Row {
+            parent: RowParent::Grouping,
+            add_space: false,
+            children: &children,
+            stretch: Some(target),
+        },
+        &layouts,
+        &layouts,
+    );
+    assert_eq!(
+        *layouts.calls.borrow(),
+        vec![(0, None), (1, None), (1, Some(target))]
+    );
+    assert_eq!(result.children[0].offset.x, Au(0));
+    assert_eq!(result.children[1].offset.x, px(100.0));
+    assert_eq!(result.metrics.inline_size, px(110.0));
+}
+
+#[test]
+fn row_block_stretch_target_uses_ink_and_includes_inline_stretchy_children() {
+    let font = TestFont::new();
+    let style = style();
+    let children = [
+        RowChild::Box { space_like: false },
+        operator_child_with_form("\u{2192}", OperatorForm::Infix),
+        operator_child_with_form("(", OperatorForm::Prefix),
+    ];
+    let layouts = FixedLayouts::new(vec![
+        layout_with_ink(10.0, 5.0, 2.0, 4.0, 2.0),
+        layout_with_ink(8.0, 6.0, 2.0, 18.0, 6.0),
+        layout(6.0, 6.0, 2.0, 0.0),
+    ]);
+    let _ = layout_row(
+        &style,
+        &font,
+        Row {
+            parent: RowParent::Grouping,
+            add_space: false,
+            children: &children,
+            stretch: None,
+        },
+        &layouts,
+        &layouts,
+    );
+    let expected = StretchTarget {
+        ascent: px(18.0),
+        descent: px(6.0),
+        inline: Au(0),
+    };
+    assert!(
+        layouts
+            .calls
+            .borrow()
+            .iter()
+            .any(|(index, stretch)| *index == 2 && *stretch == Some(expected))
+    );
+}
+
+#[test]
+fn row_keeps_signed_ink_metrics() {
+    let font = TestFont::new();
+    let style = style();
+    let children = [RowChild::Box { space_like: false }];
+    let layouts = FixedLayouts::new(vec![layout_with_ink(8.0, 6.0, 2.0, -2.0, -4.0)]);
+    let result = layout_row(
+        &style,
+        &font,
+        Row {
+            parent: RowParent::Grouping,
+            add_space: false,
+            children: &children,
+            stretch: None,
+        },
+        &layouts,
+        &layouts,
+    );
+    assert_eq!(result.metrics.ink_ascent, px(-2.0));
+    assert_eq!(result.metrics.ink_descent, px(-4.0));
+}
+
+#[test]
+fn needs_block_stretch_also_covers_inline_wrappers() {
+    let inline = lookup("\u{2192}", OperatorForm::Infix);
+    let block = lookup("(", OperatorForm::Prefix);
+    let inline_target = StretchTarget {
+        ascent: Au(0),
+        descent: Au(0),
+        inline: px(20.0),
+    };
+    let block_target = StretchTarget {
+        ascent: px(10.0),
+        descent: Au(0),
+        inline: Au(0),
+    };
+    assert!(needs_block_stretch(
+        Some(inline),
+        Some(inline_target),
+        1,
+        false
+    ));
+    assert!(!needs_block_stretch(None, Some(inline_target), 1, false));
+    assert!(needs_block_stretch(
+        Some(block),
+        Some(block_target),
+        1,
+        true
+    ));
+    assert!(!needs_block_stretch(
+        Some(block),
+        Some(block_target),
+        1,
+        false
+    ));
+    assert!(!needs_block_stretch(
+        Some(block),
+        Some(inline_target),
+        2,
+        false
+    ));
 }

@@ -1,9 +1,9 @@
 use crate::dictionary::OperatorProperties;
 use crate::font::{Glyph, MathConstant, MathFont, constant_length};
 use crate::geometry::{LogicalPoint, MathBoxMetrics, MathLayout, PlacedChild};
-use crate::layout::{ChildLayout, push_runs};
+use crate::layout::{ChildLayout, StretchTarget, push_runs};
 use crate::mathml_italics::map_char;
-use crate::stretch::large_operator_stretch;
+use crate::stretch::{large_operator_stretch, merge_large_operator_target};
 use app_units::Au;
 use style::properties::ComputedValues;
 
@@ -31,6 +31,8 @@ pub struct Script<'a> {
     pub kind: ScriptKind,
     pub properties: &'a [Option<OperatorProperties>],
     pub base_glyph: Option<Glyph>,
+    /// The stretch constraint the scripted element hands its base, when its parent gives it one.
+    pub stretch: Option<StretchTarget>,
     /// Whether compact `math-shift` applies here, asking for the cramped shift.
     /// <https://w3c.github.io/mathml-core/#the-math-shift>
     pub cramped: bool,
@@ -47,13 +49,17 @@ pub fn layout_script(
         kind,
         properties,
         base_glyph,
+        stretch,
         cramped,
     } = script;
     let base_properties = properties.first().copied().flatten();
     let space_after_script = constant_length(font, MathConstant::SpaceAfterScript);
     // A large operator in display style grows to `DisplayOperatorMinHeight` here too.
     // <https://w3c.github.io/mathml-core/#base-with-subscript>
-    let target = large_operator_stretch(style, font, base_properties);
+    let target = merge_large_operator_target(
+        large_operator_stretch(style, font, base_properties),
+        stretch,
+    );
     let base = child_layout.layout_child(0, target);
     // The base's italic correction belongs to the subscript of a large operator and to the
     // superscript of any other base. It moves the script, not the base.

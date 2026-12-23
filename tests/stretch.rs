@@ -6,7 +6,7 @@ use mjw::font::{Glyph, GlyphAssembly, GlyphPart, GlyphVariant, MathConstant};
 use mjw::layout::StretchTarget;
 use mjw::layout::row::stretched_operator;
 use mjw::stretch::{StretchedGlyph, Symmetry, glyph_block_size, stretch, stretch_target};
-use support::{GlyphData, TestFont, px, style};
+use support::{GlyphData, TestFont, px};
 
 fn block_stretch_font() -> (TestFont, Glyph) {
     let mut font = TestFont::new();
@@ -257,6 +257,9 @@ fn stretch_target_clamps_and_preserves_the_axis() {
 
     let capped = stretch_target(Symmetry::None, Some(px(10.0)), Some(px(5.0)), axis, target);
     assert_eq!(capped.ascent + capped.descent, px(10.0));
+
+    let max_only = stretch_target(Symmetry::None, None, Some(px(5.0)), axis, target);
+    assert_eq!(max_only.ascent + max_only.descent, px(5.0));
 }
 
 #[test]
@@ -384,5 +387,4 @@ fn inline_stretch_covers_the_constraint() {
         },
     );
     assert!(narrowed.is_none());
-    let _ = style();
 }

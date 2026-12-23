@@ -3,7 +3,7 @@ use crate::font::{MathConstant, MathFont, constant_length};
 use crate::geometry::{LogicalPoint, MathBoxMetrics, MathLayout, PlacedChild};
 use crate::layout::row::stretches_inline;
 use crate::layout::{ChildLayout, StretchTarget, push_runs};
-use crate::stretch::large_operator_stretch;
+use crate::stretch::{large_operator_stretch, merge_large_operator_target};
 use app_units::Au;
 use style::properties::ComputedValues;
 
@@ -72,15 +72,10 @@ pub fn layout_under_over(
     // <https://w3c.github.io/mathml-core/#underscripts-and-overscripts-munder-mover-munderover>
     // A large operator in display style grows to the font's minimum even when the parent also
     // constrains the base, and the parent's inline constraint still applies.
-    let large = large_operator_stretch(style, font, properties.first().copied().flatten());
-    let base_target = match (stretch, large) {
-        (Some(stretch), Some(large)) => Some(StretchTarget {
-            ascent: stretch.ascent.max(large.ascent),
-            descent: stretch.descent.max(large.descent),
-            inline: stretch.inline,
-        }),
-        (stretch, large) => stretch.or(large),
-    };
+    let base_target = merge_large_operator_target(
+        large_operator_stretch(style, font, properties.first().copied().flatten()),
+        stretch,
+    );
     let base = child_layout.layout_child(0, base_target);
     let under_index = 1;
     let over_index = if kind == UnderOverKind::UnderOver {

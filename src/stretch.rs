@@ -200,6 +200,22 @@ pub fn include_large_operator(
     target
 }
 
+/// The stretch target a construct gives its base: its parent's constraint or the large operator's
+/// display minimum, whichever reaches further on each axis.
+pub(crate) fn merge_large_operator_target(
+    large: Option<StretchTarget>,
+    stretch: Option<StretchTarget>,
+) -> Option<StretchTarget> {
+    match (large, stretch) {
+        (Some(large), Some(stretch)) => Some(StretchTarget {
+            ascent: stretch.ascent.max(large.ascent),
+            descent: stretch.descent.max(large.descent),
+            inline: stretch.inline,
+        }),
+        (large, stretch) => large.or(stretch),
+    }
+}
+
 /// The target a large operator is laid out with. In display style it grows to
 /// `DisplayOperatorMinHeight`, and a compact one keeps the size the font shaped.
 /// <https://w3c.github.io/mathml-core/#layout-of-operators>
@@ -266,11 +282,8 @@ pub fn stretch_target(
             }
         }
     };
-    let Some(min_size) = min_size else {
-        return target;
-    };
-    let min = min_size.max(Au(0));
-    let max = max_size.map(|max| max.max(min));
+    let min = min_size.map(|size| size.max(Au(0)));
+    let max = max_size.map(|max| max.max(min.unwrap_or(Au(0))));
     let size = target.ascent + target.descent;
     // <https://w3c.github.io/mathml-core/#layout-of-operators>
     let scale_to = |size: Au| {
@@ -284,13 +297,16 @@ pub fn stretch_target(
         }
     };
     if size <= Au(0) {
+        let Some(min) = min else {
+            return target;
+        };
         let ascent = min.scale_by(0.5) + axis;
         StretchTarget {
             ascent,
             descent: min - ascent,
             inline: target.inline,
         }
-    } else if size < min {
+    } else if let Some(min) = min.filter(|min| size < *min) {
         scale_to(min)
     } else if let Some(max) = max.filter(|max| *max < size) {
         scale_to(max)
