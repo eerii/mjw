@@ -101,13 +101,17 @@ pub fn layout_radical(
             top_accent_attachment: None,
         },
         children,
-        rules: vec![MathRule {
-            offset: LogicalPoint::new(
-                radicand_inline_offset,
-                -(radicand.metrics.ink_ascent + gap + rule_thickness),
-            ),
-            size: LogicalSize::new(radicand.metrics.inline_size, rule_thickness),
-        }],
+        rules: if rule_thickness > Au(0) {
+            vec![MathRule {
+                offset: LogicalPoint::new(
+                    radicand_inline_offset,
+                    -(radicand.metrics.ink_ascent + gap + rule_thickness),
+                ),
+                size: LogicalSize::new(radicand.metrics.inline_size, rule_thickness),
+            }]
+        } else {
+            Vec::new()
+        },
         glyphs: surd
             .map(|surd| surd.run(font, LogicalPoint::new(prefix, surd_top), surd_height))
             .into_iter()

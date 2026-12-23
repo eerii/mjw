@@ -58,7 +58,7 @@ def main():
         merged[key] = entry
 
     # U+223F is an infix operator in the MathML3 table but missing from the WPT JSON.
-    merged["∿ infix"] = {"lspace": 3, "rspace": 3}
+    merged.setdefault("∿ infix", {"lspace": 3, "rspace": 3})
     OUT.write_text(json.dumps({"dictionary": merged}, indent=2, sort_keys=True,
                               ensure_ascii=False) + "\n")
     fences = sum(1 for entry in merged.values() if entry.get("fence"))

@@ -1,5 +1,5 @@
 use crate::geometry::{LogicalPoint, MathBoxMetrics, MathLayout, PlacedChild};
-use crate::layout::ChildLayout;
+use crate::layout::{ChildLayout, StretchTarget};
 use app_units::Au;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -35,11 +35,15 @@ impl PaddedLength {
 /// An `mpadded` around its anonymous `mrow`. The requested parameters are taken as they are, so an
 /// absolute `height` below the inner one lets the content overflow. The host supplies child 0 as
 /// the layout of the anonymous inner row, including an empty slot when the element has no
-/// in-flow children.
+/// in-flow children, and lays that inner row out with `stretch` when it is given one.
 /// <https://w3c.github.io/mathml-core/#inner-box-and-requested-parameters>
 /// <https://w3c.github.io/mathml-core/#layout-of-mpadded>
-pub fn layout_mpadded(child_layout: &impl ChildLayout, parameters: PaddedParameters) -> MathLayout {
-    let child = child_layout.layout_child(0, None);
+pub fn layout_mpadded(
+    child_layout: &impl ChildLayout,
+    parameters: PaddedParameters,
+    stretch: Option<StretchTarget>,
+) -> MathLayout {
+    let child = child_layout.layout_child(0, stretch);
     let metrics = &child.metrics;
     // A negative requested size clamps to zero.
     // <https://w3c.github.io/mathml-core/#inner-box-and-requested-parameters>

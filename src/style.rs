@@ -5,7 +5,9 @@ use style::computed_values::math_shift::T as MathShift;
 use style::computed_values::math_style::T as MathStyle;
 use style::properties::ComputedValues;
 use style::values::computed::MathLineThickness;
-use style::values::computed::{LengthPercentageOrAuto, MathBoolean, MathForm, MathLength};
+use style::values::computed::{
+    LengthPercentage, LengthPercentageOrAuto, MathBoolean, MathForm, MathLength,
+};
 
 use crate::dictionary::{OperatorAttributes, OperatorForm, StretchSize};
 use crate::font::{MathConstant, MathFont, constant_length};
@@ -18,6 +20,10 @@ const ACCENT_OPERATORS: &str = concat!(
     "\u{2B}\u{2D}\u{2E}\u{5E}\u{5F}\u{60}\u{7E}\u{A8}\u{AF}\u{B4}\u{B8}\u{2C6}",
     "\u{2C7}\u{2D8}\u{2D9}\u{2DB}\u{2DC}\u{2DD}\u{203E}\u{2190}\u{2192}\u{2212}\u{27F6}",
 );
+
+/// A percentage basis large enough that resolving a `calc()` twice recovers its percentage term
+/// without losing small coefficients to app-unit truncation.
+const CALC_PERCENTAGE_BASIS_PX: f32 = 10_000.0;
 
 /// A script child of an under/over construct, with its style and operator text.
 pub struct AccentScript<'a> {
@@ -71,6 +77,19 @@ fn specified_boolean(value: MathBoolean) -> Option<bool> {
     }
 }
 
+fn percentage_free_length(value: &LengthPercentage, font_size: Au) -> Option<Au> {
+    if value.to_percentage().is_some() {
+        return None;
+    }
+    if !value.has_percentage() {
+        return Some(value.to_used_value(font_size));
+    }
+    // A calc() is affine in its percentage basis, so equal resolutions mean no percentage term.
+    let at_zero = value.to_used_value(Au(0));
+    let at_basis = value.to_used_value(Au::from_f32_px(CALC_PERCENTAGE_BASIS_PX));
+    (at_zero == at_basis).then(|| value.to_used_value(font_size))
+}
+
 fn stretch_size(value: &LengthPercentageOrAuto) -> Option<StretchSize> {
     let LengthPercentageOrAuto::LengthPercentage(value) = value else {
         return None;
@@ -78,16 +97,13 @@ fn stretch_size(value: &LengthPercentageOrAuto) -> Option<StretchSize> {
     if let Some(percentage) = value.to_percentage() {
         return Some(StretchSize::Percentage(percentage.0));
     }
-    if value.to_length().is_some() {
-        return Some(StretchSize::Length(value.to_used_value(Au(0))));
-    }
-    if !value.has_percentage() {
-        return None;
+    if let Some(length) = percentage_free_length(value, Au(0)) {
+        return Some(StretchSize::Length(length));
     }
     // A calc() is affine in its percentage basis, so two resolutions recover its two terms.
     let length = value.to_used_value(Au(0));
-    let unit = value.to_used_value(Au::from_px(1));
-    let ratio = (unit - length).to_f32_px();
+    let at_basis = value.to_used_value(Au::from_f32_px(CALC_PERCENTAGE_BASIS_PX));
+    let ratio = (at_basis.to_f32_px() - length.to_f32_px()) / CALC_PERCENTAGE_BASIS_PX;
     Some(StretchSize::Calc { length, ratio })
 }
 
@@ -149,10 +165,10 @@ pub fn padded_parameters(style: &ComputedValues) -> PaddedParameters {
 
 fn padded_length(value: &MathLength, font_size: Au) -> PaddedLength {
     match value {
-        MathLength::Absolute(value) if value.has_percentage() => PaddedLength::Default,
-        MathLength::Absolute(value) => PaddedLength::Absolute(value.to_used_value(font_size)),
-        MathLength::Relative(value) if value.has_percentage() => PaddedLength::Default,
-        MathLength::Relative(value) => PaddedLength::Relative(value.to_used_value(font_size)),
+        MathLength::Absolute(value) => percentage_free_length(value, font_size)
+            .map_or(PaddedLength::Default, PaddedLength::Absolute),
+        MathLength::Relative(value) => percentage_free_length(value, font_size)
+            .map_or(PaddedLength::Default, PaddedLength::Relative),
         MathLength::None => PaddedLength::Default,
     }
 }
@@ -161,12 +177,10 @@ fn padded_length(value: &MathLength, font_size: Au) -> PaddedLength {
 /// as good as absent.
 /// <https://w3c.github.io/mathml-core/#space-mspace>
 pub fn mspace_length(value: &LengthPercentageOrAuto, font_size: Au) -> Au {
-    match value {
-        LengthPercentageOrAuto::LengthPercentage(value) if !value.has_percentage() => {
-            value.to_used_value(font_size).max(Au(0))
-        }
-        _ => Au(0),
-    }
+    let LengthPercentageOrAuto::LengthPercentage(value) = value else {
+        return Au(0);
+    };
+    percentage_free_length(value, font_size).map_or(Au(0), |length| length.max(Au(0)))
 }
 
 /// The sizes requested by `mspace`, with percentages absent and negatives clamped to zero.

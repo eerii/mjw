@@ -7,7 +7,7 @@ use mjw::font::MathConstant;
 use mjw::geometry::{MathBoxMetrics, MathLayout};
 use mjw::layout::Element;
 use mjw::layout::intrinsic::{IntrinsicHost, IntrinsicRow, IntrinsicSize, intrinsic_inline_size};
-use mjw::layout::row::{Row, RowChild, RowParent, layout_row, needs_block_stretch};
+use mjw::layout::row::{Row, RowChild, RowParent, layout_row, needs_stretch_relayout};
 use mjw::layout::{StretchTarget, layout_element};
 use support::{FixedLayouts, TestFont, px, style};
 
@@ -603,7 +603,7 @@ fn row_keeps_signed_ink_metrics() {
 }
 
 #[test]
-fn needs_block_stretch_also_covers_inline_wrappers() {
+fn needs_stretch_relayout_covers_inline_wrappers() {
     let inline = lookup("\u{2192}", OperatorForm::Infix);
     let block = lookup("(", OperatorForm::Prefix);
     let inline_target = StretchTarget {
@@ -616,26 +616,26 @@ fn needs_block_stretch_also_covers_inline_wrappers() {
         descent: Au(0),
         inline: Au(0),
     };
-    assert!(needs_block_stretch(
+    assert!(needs_stretch_relayout(
         Some(inline),
         Some(inline_target),
         1,
         false
     ));
-    assert!(!needs_block_stretch(None, Some(inline_target), 1, false));
-    assert!(needs_block_stretch(
+    assert!(!needs_stretch_relayout(None, Some(inline_target), 1, false));
+    assert!(needs_stretch_relayout(
         Some(block),
         Some(block_target),
         1,
         true
     ));
-    assert!(!needs_block_stretch(
+    assert!(!needs_stretch_relayout(
         Some(block),
         Some(block_target),
         1,
         false
     ));
-    assert!(!needs_block_stretch(
+    assert!(!needs_stretch_relayout(
         Some(block),
         Some(inline_target),
         2,

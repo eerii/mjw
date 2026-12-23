@@ -319,6 +319,10 @@ fn clamp_au(value: i64) -> Au {
     Au(value.clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32)
 }
 
+/// Upper bound on the parts an assembly may expand to. Keeps a hostile target and font from
+/// exhausting memory through an overcommitted allocation.
+const MAX_ASSEMBLY_PARTS: usize = 100_000;
+
 /// The height of a glyph along the block axis, the basis a percentage `minsize`/`maxsize`
 /// resolves against.
 pub fn glyph_block_size(font: &impl MathFont, glyph: Glyph) -> Au {
@@ -441,7 +445,11 @@ fn repetition_count(parts: &[GlyphPart], min_overlap: Au, target: Au) -> Option<
     if needed <= 0 {
         return Some(0);
     }
-    usize::try_from((needed + growth - 1) / growth).ok()
+    let repeats = usize::try_from((needed + growth - 1) / growth).ok()?;
+    let parts = repeats
+        .checked_mul(usize::try_from(extenders).ok()?)?
+        .checked_add(usize::try_from(non_extenders).ok()?)?;
+    (parts <= MAX_ASSEMBLY_PARTS).then_some(repeats)
 }
 
 fn repeat_extenders(parts: &[GlyphPart], repeats: usize) -> Option<Vec<GlyphPart>> {

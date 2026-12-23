@@ -137,7 +137,7 @@ pub fn layout_element<C: ChildLayout + TokenShaper>(
             let parameters = mspace_parameters(style);
             layout_space(parameters.width, parameters.ascent, parameters.descent)
         }
-        Kind::Padded => layout_mpadded(children, padded_parameters(style)),
+        Kind::Padded => layout_mpadded(children, padded_parameters(style), stretch),
         Kind::Multiscripts => match scripts {
             Some(mut scripts) => {
                 scripts.base_glyph = base_glyph;

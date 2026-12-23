@@ -176,6 +176,22 @@ fn square_root_places_surd_rule_and_radicand() {
 }
 
 #[test]
+fn square_root_with_zero_rule_paints_no_rule() {
+    let (mut font, _surd) = radical_font();
+    font.set_constant(MathConstant::RadicalRuleThickness, Au(0));
+    let style = style();
+    let children = FixedLayouts::new(vec![layout_with_ink(20.0, 5.0, 2.0, 5.0, 2.0)]);
+    let result = layout_radical(
+        &style,
+        &font,
+        Au::from_px(1),
+        &children,
+        RadicalKind::SquareRoot,
+    );
+    assert!(result.rules.is_empty());
+}
+
+#[test]
 fn root_places_index_and_shifts_the_surd_and_radicand() {
     let (font, surd) = radical_font();
     let style = style();
@@ -547,7 +563,7 @@ fn padded_and_space_boxes_clamp_negative_sizes() {
         voffset: PaddedLength::Absolute(px(3.0)),
         lspace: PaddedLength::Relative(px(-5.0)),
     };
-    let result = layout_mpadded(&children, parameters);
+    let result = layout_mpadded(&children, parameters, None);
     assert_eq!(result.metrics.inline_size, Au(0));
     assert_eq!(result.metrics.ascent, Au(0));
     assert_eq!(result.metrics.descent, Au(0));
@@ -558,7 +574,7 @@ fn padded_and_space_boxes_clamp_negative_sizes() {
         mjw::geometry::LogicalPoint::new(Au(0), px(-3.0))
     );
 
-    let default = layout_mpadded(&children, PaddedParameters::default());
+    let default = layout_mpadded(&children, PaddedParameters::default(), None);
     // The default requested depth is the inner line-ascent, per the spec.
     assert_eq!(default.metrics.inline_size, px(10.0));
     assert_eq!(default.metrics.ascent, px(8.0));
@@ -581,6 +597,18 @@ fn padded_and_space_boxes_clamp_negative_sizes() {
         space.metrics,
         MathBoxMetrics::new(px(4.0), px(5.0), px(1.0))
     );
+}
+
+#[test]
+fn mpadded_forwards_stretch_to_its_inner_row() {
+    let children = FixedLayouts::new(vec![layout(10.0, 8.0, 2.0)]);
+    let target = StretchTarget {
+        ascent: px(20.0),
+        descent: px(4.0),
+        inline: Au(0),
+    };
+    let _ = layout_mpadded(&children, PaddedParameters::default(), Some(target));
+    assert_eq!(*children.calls.borrow(), vec![(0, Some(target))]);
 }
 
 #[test]

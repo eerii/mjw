@@ -145,7 +145,7 @@ fn stretch_assembles_and_repeats_extenders() {
 }
 
 #[test]
-fn stretch_assembles_large_targets_without_a_repeat_cap() {
+fn stretch_assembles_large_targets_within_a_part_budget() {
     let (mut font, base) = block_stretch_font();
     let top = font.add_glyph('t', GlyphData::default());
     let ext = font.add_glyph('e', GlyphData::default());
@@ -182,6 +182,15 @@ fn stretch_assembles_large_targets_without_a_repeat_cap() {
         }
         other => panic!("expected assembly, got {other:?}"),
     }
+    let capped = stretch(&font, base, Axis::Block, px(1_000_000.0));
+    assert_eq!(
+        capped,
+        StretchedGlyph::Variant {
+            glyph: base,
+            size: glyph_block_size(&font, base),
+            axis: Axis::Block,
+        }
+    );
 }
 
 #[test]

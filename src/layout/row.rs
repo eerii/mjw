@@ -170,8 +170,8 @@ pub fn adds_space(is_math: bool, has_core_operator: bool) -> bool {
     is_math || !has_core_operator
 }
 
-/// Whether a token that stretches needs the child laid out again.
-pub fn needs_block_stretch(
+/// Whether a token that stretches needs its child laid out again.
+pub fn needs_stretch_relayout(
     properties: Option<OperatorProperties>,
     stretch: Option<StretchTarget>,
     in_flow_len: usize,
